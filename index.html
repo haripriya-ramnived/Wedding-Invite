@@ -7,18 +7,27 @@
 
   <!-- WhatsApp / Social Link Preview -->
   <meta property="og:title" content="Wedding Invitation | Hari Priya & Ram Nived" />
-  <meta property="og:description" content="10th – 12th December 2026 • Hyderabad • We solicit your gracious presence & blessings." />
+  <meta property="og:description" content="10th – 12th December 2026 • Hyderabad • Tap the envelope to open your invitation." />
   <meta property="og:image" content="Muhurtham.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
+      /* Sage Green Envelope Theme + Warm Ivory & Maroon Inner Booklet */
+      --sage-bg-top: #cfe0b6;
+      --sage-bg-bot: #bdd2a2;
+      --sage-env: #8c9e78;
+      --sage-env-dark: #6f825c;
+      --sage-env-light: #a3b58f;
+      --sage-text: #455635;
+      --wax-ivory: #f9eed2;
+      --wax-gold: #d9be82;
+
       --ivory: #fcf8f0;
       --ivory-warm: #f4e8d3;
-      --sandal: #ead7b7;
       --maroon: #6e1d2f;
       --maroon-deep: #460e1b;
       --gold-light: #fff6d6;
@@ -39,7 +48,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at center, #f7efe2 0%, #dfd0b8 100%);
+      background: radial-gradient(circle at center, #d9e7c5 0%, #b3c898 100%);
       font-family: 'Cormorant Garamond', Georgia, serif;
       color: var(--ink);
       user-select: none;
@@ -56,26 +65,13 @@
       aspect-ratio: 9 / 16;
       overflow: hidden;
       border-radius: 20px;
-      background: linear-gradient(165deg, var(--ivory) 0%, var(--ivory-warm) 100%);
+      background: linear-gradient(180deg, var(--sage-bg-top) 0%, var(--sage-bg-bot) 100%);
       box-shadow:
-        0 20px 55px rgba(74, 16, 30, 0.25),
-        0 0 0 1.5px rgba(207, 160, 69, 0.55);
+        0 22px 55px rgba(52, 68, 36, 0.32),
+        0 0 0 1.5px rgba(255, 255, 255, 0.55);
     }
 
-    /* Subtle Mandala / Zari Texture */
-    .zari-pattern {
-      position: absolute;
-      inset: 0;
-      opacity: 0.22;
-      pointer-events: none;
-      background-image:
-        radial-gradient(circle at 14px 14px, #cfa045 1.3px, transparent 1.4px),
-        radial-gradient(circle at 28px 28px, #cfa045 0.9px, transparent 1px);
-      background-size: 28px 28px;
-      z-index: 0;
-    }
-
-    /* ================= ROYAL TEMPLE-ARCH OPENING COVER ================= */
+    /* ================= SAGE FLORAL ENVELOPE COVER (MATCHING REFERENCE) ================= */
     .cover-overlay {
       position: absolute;
       inset: 0;
@@ -83,187 +79,191 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 24px 20px 26px;
-      background:
-        radial-gradient(circle at 50% 42%, #fffdf8 0%, #f7ebd6 58%, #ebd5b0 100%);
-      text-align: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 42%, #d8e6c3 0%, #b9cf9e 100%);
+      cursor: pointer;
       visibility: visible;
       opacity: 1;
-      transform: scale(1);
-      transition: opacity 0.85s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+      transition: opacity 0.75s ease 0.55s, visibility 0.75s ease 0.55s;
     }
 
     .stage.opened .cover-overlay {
       opacity: 0;
-      transform: scale(1.06);
       visibility: hidden;
       pointer-events: none;
     }
 
-    /* Decorative SVG Temple Arch Frame on Cover */
-    .cover-arch-svg {
+    /* Floating Pink Blossoms & Green Petals */
+    .petal-field {
       position: absolute;
-      inset: 8px;
-      width: calc(100% - 16px);
-      height: calc(100% - 16px);
+      inset: 0;
       pointer-events: none;
-      z-index: 1;
+      overflow: hidden;
     }
 
-    .cover-top, .cover-middle, .cover-bottom {
+    .petal {
+      position: absolute;
+      animation: gentleDrift 5.5s infinite ease-in-out;
+    }
+
+    .petal.p1 { top: 12%; right: 10%; animation-delay: 0s; }
+    .petal.p2 { top: 36%; right: 11%; animation-delay: 1.2s; }
+    .petal.p3 { top: 58%; left: 10%; animation-delay: 2.1s; }
+    .petal.p4 { top: 69%; left: 42%; animation-delay: 0.8s; }
+    .petal.p5 { top: 67%; right: 24%; animation-delay: 1.7s; }
+    .petal.p6 { top: 82%; right: 18%; animation-delay: 2.6s; }
+
+    @keyframes gentleDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(8deg); }
+    }
+
+    /* 3D Sage Green Square/Portrait Floral Envelope */
+    .envelope-box {
       position: relative;
-      z-index: 3;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .cover-top {
-      margin-top: 8px;
-    }
-
-    .cover-mantras {
-      width: 86%;
-      display: flex;
-      justify-content: space-between;
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(7.5px, 2vw, 9px);
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      color: var(--maroon);
-      margin-bottom: 8px;
-    }
-
-    /* Ganesha Crest Circle */
-    .cover-ganesha {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff8e6 0%, #f0dcba 100%);
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(150, 104, 25, 0.2);
-      margin-bottom: 6px;
-    }
-
-    .cover-subtitle {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(8.5px, 2.2vw, 10px);
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-    }
-
-    .cover-middle {
-      margin: auto 0;
-      padding: 0 12px;
-    }
-
-    .cover-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(38px, 10.5vw, 48px);
-      line-height: 2;
-      color: var(--maroon-deep);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    .cover-amp {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(14px, 3.8vw, 17px);
-      font-weight: 700;
-      color: var(--gold-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 2px 0;
-    }
-
-    .cover-amp::before,
-    .cover-amp::after {
-      content: '';
-      height: 1px;
-      width: 36px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .cover-date-tag {
-      margin-top: 10px;
-      padding: 4px 16px;
-      border-top: 1px solid rgba(207, 160, 69, 0.65);
-      border-bottom: 1px solid rgba(207, 160, 69, 0.65);
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(10px, 2.6vw, 11.5px);
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      color: var(--maroon);
-    }
-
-    /* Gold Wax Seal & Open Invitation Button */
-    .seal-btn-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .wax-seal {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffe999 0%, #d4a13b 55%, #966819 100%);
-      border: 2px solid #fff8dc;
+      width: min(74%, 260px);
+      aspect-ratio: 1 / 1.08;
+      border-radius: 4px;
+      background: linear-gradient(155deg, #98aa83 0%, #7f926b 55%, #6d8059 100%);
       box-shadow:
-        0 0 0 3px rgba(207, 160, 69, 0.45),
-        0 8px 18px rgba(70, 14, 27, 0.28);
+        0 22px 38px rgba(46, 61, 31, 0.36),
+        0 4px 10px rgba(46, 61, 31, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      perspective: 900px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-3px) scale(1.015);
+    }
+
+    /* Side Pocket Fold Lines */
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    .env-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(112deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 48%),
+        linear-gradient(248deg, rgba(45,58,32,0.18) 0%, rgba(45,58,32,0) 48%);
+    }
+
+    /* Top Envelope Flap (Opens Upward in 3D on Click) */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54%;
+      background: linear-gradient(180deg, #9fb18b 0%, #869872 100%);
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 6px 14px rgba(38, 50, 26, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .stage.opened .env-flap {
+      transform: rotateX(175deg);
+    }
+
+    /* White Botanical Floral Art SVG Overlay on Envelope & Flap */
+    .env-floral-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Ivory Wax Seal Stamped H & R */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 58px;
+      height: 58px;
+      border-radius: 50% 47% 52% 48% / 48% 52% 47% 50%;
+      background: radial-gradient(circle at 35% 30%, #fffdf7 0%, #f5e6c4 62%, #d8be86 100%);
+      box-shadow:
+        0 5px 12px rgba(42, 54, 28, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 5px rgba(173, 141, 78, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Cinzel Decorative', serif;
+      transition: transform 0.45s ease, opacity 0.4s ease;
+      animation: sealBreath 2.6s infinite ease-in-out;
+    }
+
+    /* Inner Embossed Ring of Wax Seal */
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(182, 150, 88, 0.55);
+      box-shadow: inset 0 1px 2px rgba(150, 120, 62, 0.35);
+    }
+
+    .wax-monogram {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 13px;
-      font-weight: 900;
-      color: var(--maroon-deep);
-      letter-spacing: 0.5px;
-    }
-
-    .open-clasp {
-      padding: 9px 26px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
-      color: var(--gold-light);
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(10px, 2.7vw, 11.5px);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(70, 14, 27, 0.3);
-      animation: pulseSeal 2.2s infinite ease-in-out;
+      color: #8a7243;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    .open-clasp:active {
-      transform: scale(0.95);
+    .stage.opened .wax-seal {
+      transform: translate(-50%, -50%) scale(0.7);
+      opacity: 0;
     }
 
-    .tap-hint {
-      font-size: clamp(10.5px, 2.7vw, 11.5px);
+    @keyframes sealBreath {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.045); }
+    }
+
+    /* "You're Invited" Calligraphy & Hint Below Envelope */
+    .cover-caption {
+      margin-top: clamp(22px, 4.5vh, 36px);
+      text-align: center;
+    }
+
+    .youre-invited {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(36px, 9.8vw, 46px);
+      font-weight: 400;
+      color: #465836;
+      line-height: 2;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .tap-envelope-hint {
+      margin-top: 4px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(13px, 3.4vw, 15px);
       font-style: italic;
-      color: var(--ink-muted);
+      font-weight: 600;
+      color: #556843;
+      letter-spacing: 0.3px;
     }
 
-    @keyframes pulseSeal {
-      0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(70, 14, 27, 0.3); }
-      50% { transform: scale(1.04); box-shadow: 0 10px 26px rgba(207, 160, 69, 0.55); }
-    }
-
-    /* ================= INNER MULTI-PAGE BOOKLET ================= */
+    /* ================= INNER 5-PAGE INTERACTIVE BOOKLET ================= */
     .booklet {
       position: absolute;
       inset: 9px;
@@ -275,15 +275,14 @@
         inset 0 0 0 5px rgba(158, 113, 33, 0.4);
       overflow: hidden;
       opacity: 0;
-      transform: scale(0.97);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.96);
+      transition: opacity 0.65s ease 0.4s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
       z-index: 1;
     }
 
     .stage.opened .booklet {
       opacity: 1;
       transform: scale(1);
-      transition-delay: 0.2s;
     }
 
     /* Individual Pages (No Scrolling - Slide Transitions) */
@@ -713,97 +712,157 @@
 </head>
 <body>
   <div class="stage" id="stage">
-    <div class="zari-pattern"></div>
 
-    <!-- ================= ROYAL TEMPLE-ARCH OPENING COVER ================= -->
-    <div class="cover-overlay" id="coverOverlay">
-      <!-- Ornate Gold Scalloped Temple Arch & Floral Border SVG -->
-      <svg class="cover-arch-svg" viewBox="0 0 360 640" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e5be63"/>
-            <stop offset="50%" stop-color="#b58124"/>
-            <stop offset="100%" stop-color="#e5be63"/>
-          </linearGradient>
-        </defs>
-        <!-- Outer Double Rectangular Frame -->
-        <rect x="4" y="4" width="352" height="632" rx="14" fill="none" stroke="url(#goldStroke)" stroke-width="2"/>
-        <rect x="10" y="10" width="340" height="620" rx="10" fill="none" stroke="url(#goldStroke)" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <!-- ================= SAGE FLORAL WAX-SEAL ENVELOPE COVER ================= -->
+    <div class="cover-overlay" id="coverOverlay" role="button" tabindex="0" aria-label="Tap the envelope to open your invitation">
+      <!-- Floating Pink Flowers & Green Leaves -->
+      <div class="petal-field">
+        <!-- Small Green Sprout Top Right -->
+        <svg class="petal p1" width="16" height="16" viewBox="0 0 24 24">
+          <path d="M12 20 C12 12 6 8 3 8 C4 14 9 16 12 20 Z" fill="#7da34b"/>
+          <path d="M12 20 C12 11 18 6 21 6 C20 13 15 15 12 20 Z" fill="#94ba5d"/>
+        </svg>
+        <!-- Pink Blossom Right of Envelope -->
+        <svg class="petal p2" width="22" height="22" viewBox="0 0 32 32">
+          <g transform="translate(16,16)">
+            <circle cx="0" cy="-7" r="5.5" fill="#f767a1"/>
+            <circle cx="6.6" cy="-2.2" r="5.5" fill="#f55897"/>
+            <circle cx="4.1" cy="5.6" r="5.5" fill="#f767a1"/>
+            <circle cx="-4.1" cy="5.6" r="5.5" fill="#f55897"/>
+            <circle cx="-6.6" cy="-2.2" r="5.5" fill="#f767a1"/>
+            <circle cx="0" cy="0" r="3" fill="#ffdf73"/>
+          </g>
+        </svg>
+        <!-- Small Pink Blossom Left -->
+        <svg class="petal p3" width="15" height="15" viewBox="0 0 32 32">
+          <g transform="translate(16,16)">
+            <circle cx="0" cy="-6" r="5" fill="#f767a1"/>
+            <circle cx="6" cy="0" r="5" fill="#f55897"/>
+            <circle cx="0" cy="6" r="5" fill="#f767a1"/>
+            <circle cx="-6" cy="0" r="5" fill="#f55897"/>
+            <circle cx="0" cy="0" r="2.8" fill="#ffe17d"/>
+          </g>
+        </svg>
+        <!-- Floating Green Leaves Below Envelope -->
+        <svg class="petal p4" width="16" height="16" viewBox="0 0 24 24">
+          <path d="M4 16 Q10 6 20 8 Q14 18 4 16 Z" fill="#7aa149"/>
+        </svg>
+        <svg class="petal p5" width="22" height="22" viewBox="0 0 28 28">
+          <path d="M4 18 Q12 5 24 7 Q17 20 4 18 Z" fill="#7aa149"/>
+          <path d="M8 22 Q15 14 25 16 Q19 24 8 22 Z" fill="#92b85c"/>
+        </svg>
+        <!-- Pink Blossom Next to "You're Invited" -->
+        <svg class="petal p6" width="20" height="20" viewBox="0 0 32 32">
+          <g transform="translate(16,16)">
+            <circle cx="0" cy="-7" r="5.5" fill="#f767a1"/>
+            <circle cx="6.6" cy="-2.2" r="5.5" fill="#f55897"/>
+            <circle cx="4.1" cy="5.6" r="5.5" fill="#f767a1"/>
+            <circle cx="-4.1" cy="5.6" r="5.5" fill="#f55897"/>
+            <circle cx="-6.6" cy="-2.2" r="5.5" fill="#f767a1"/>
+            <circle cx="0" cy="0" r="3" fill="#ffdf73"/>
+          </g>
+        </svg>
+      </div>
 
-        <!-- Scalloped Temple Mandap Arch -->
-        <path
-          d="M 24 585 L 24 165 Q 24 125 62 112 Q 95 75 135 65 Q 165 36 180 28 Q 195 36 225 65 Q 265 75 298 112 Q 336 125 336 165 L 336 585 Q 180 612 24 585 Z"
-          fill="none"
-          stroke="url(#goldStroke)"
-          stroke-width="2.2"
-        />
-        <path
-          d="M 31 579 L 31 168 Q 31 132 67 119 Q 99 84 137 74 Q 166 46 180 39 Q 194 46 223 74 Q 261 84 293 119 Q 329 132 329 168 L 329 579 Q 180 604 31 579 Z"
-          fill="none"
-          stroke="url(#goldStroke)"
-          stroke-width="0.9"
-        />
+      <!-- 3D Sage Green Floral Envelope -->
+      <div class="envelope-box" id="envelopeBox">
+        <!-- Lower Pocket with White Floral Vine Art -->
+        <div class="env-pocket">
+          <svg class="env-floral-svg" viewBox="0 0 260 280" preserveAspectRatio="none">
+            <!-- Diagonal Envelope Fold Creases -->
+            <line x1="0" y1="280" x2="108" y2="148" stroke="rgba(45,58,31,0.22)" stroke-width="1"/>
+            <line x1="260" y1="280" x2="152" y2="148" stroke="rgba(45,58,31,0.22)" stroke-width="1"/>
 
-        <!-- Decorative Lotus/Kalash Finial at Arch Peak -->
-        <circle cx="180" cy="22" r="4.5" fill="#cfa045"/>
-        <path d="M172 28 Q180 14 188 28" fill="none" stroke="#966819" stroke-width="1.5"/>
+            <!-- Lower White Botanical Floral Flourish Radiating from Seal -->
+            <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity="0.93">
+              <path d="M130 148 C110 185, 65 205, 28 192" stroke-width="1.8"/>
+              <path d="M130 148 C150 188, 195 205, 232 190" stroke-width="1.8"/>
+              <path d="M130 148 C122 195, 95 235, 62 256" stroke-width="1.6"/>
+              <path d="M130 148 C138 195, 165 235, 198 256" stroke-width="1.6"/>
+              <path d="M130 148 L130 252" stroke-width="1.5"/>
+            </g>
+            <!-- White Flowers & Leaves on Lower Pocket -->
+            <g fill="#ffffff" opacity="0.95">
+              <!-- Left Blooms -->
+              <circle cx="52" cy="195" r="9"/><circle cx="44" cy="189" r="6"/><circle cx="60" cy="189" r="6"/><circle cx="46" cy="202" r="6"/><circle cx="58" cy="202" r="6"/>
+              <circle cx="52" cy="195" r="3" fill="#8c9e78"/>
 
-        <!-- Corner Marigold & Mango-Leaf Garlands -->
-        <g opacity="0.9">
-          <circle cx="28" cy="28" r="7" fill="#e89b25"/><circle cx="28" cy="28" r="3" fill="#6e1d2f"/>
-          <circle cx="44" cy="22" r="5.5" fill="#f2b844"/>
-          <circle cx="22" cy="44" r="5.5" fill="#f2b844"/>
+              <circle cx="88" cy="236" r="10"/><circle cx="79" cy="230" r="6.5"/><circle cx="97" cy="230" r="6.5"/><circle cx="81" cy="243" r="6.5"/><circle cx="95" cy="243" r="6.5"/>
+              <circle cx="88" cy="236" r="3.2" fill="#8c9e78"/>
 
-          <circle cx="332" cy="28" r="7" fill="#e89b25"/><circle cx="332" cy="28" r="3" fill="#6e1d2f"/>
-          <circle cx="316" cy="22" r="5.5" fill="#f2b844"/>
-          <circle cx="338" cy="44" r="5.5" fill="#f2b844"/>
+              <!-- Right Blooms -->
+              <circle cx="208" cy="195" r="9"/><circle cx="200" cy="189" r="6"/><circle cx="216" cy="189" r="6"/><circle cx="202" cy="202" r="6"/><circle cx="214" cy="202" r="6"/>
+              <circle cx="208" cy="195" r="3" fill="#8c9e78"/>
 
-          <circle cx="28" cy="612" r="7" fill="#e89b25"/><circle cx="28" cy="612" r="3" fill="#6e1d2f"/>
-          <circle cx="44" cy="618" r="5.5" fill="#f2b844"/>
-          <circle cx="22" cy="596" r="5.5" fill="#f2b844"/>
+              <circle cx="172" cy="236" r="10"/><circle cx="163" cy="230" r="6.5"/><circle cx="181" cy="230" r="6.5"/><circle cx="165" cy="243" r="6.5"/><circle cx="179" cy="243" r="6.5"/>
+              <circle cx="172" cy="236" r="3.2" fill="#8c9e78"/>
 
-          <circle cx="332" cy="612" r="7" fill="#e89b25"/><circle cx="332" cy="612" r="3" fill="#6e1d2f"/>
-          <circle cx="316" cy="618" r="5.5" fill="#f2b844"/>
-          <circle cx="338" cy="596" r="5.5" fill="#f2b844"/>
-        </g>
-      </svg>
+              <!-- Center Lower Blossom -->
+              <circle cx="130" cy="222" r="8"/><circle cx="123" cy="217" r="5.5"/><circle cx="137" cy="217" r="5.5"/><circle cx="124" cy="228" r="5.5"/><circle cx="136" cy="228" r="5.5"/>
+              <circle cx="130" cy="222" r="2.8" fill="#8c9e78"/>
 
-      <!-- Top Mantras & Ganesha Emblem -->
-      <div class="cover-top">
-        <div class="cover-mantras">
-          <span>Srirasthu</span>
-          <span>Shubhamasthu</span>
-          <span>Kalyanamasthu</span>
-        </div>
-
-        <div class="cover-ganesha">
-          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
-            <path d="M32 13 C25 13 21 18 21 24 C21 28 24 31 28 32 C25 35 24 41 28 45 C31 48 37 47 38 43 C39 40 36 39 34 40 C32 41 31 39 32 36 C33 33 38 31 40 27 C42 22 39 13 32 13 Z" fill="#6e1d2f"/>
-            <path d="M25 11 L32 6 L39 11" stroke="#966819" stroke-width="2.2" fill="none"/>
-            <circle cx="32" cy="18" r="1.6" fill="#cfa045"/>
+              <!-- Decorative Botanical Leaves -->
+              <ellipse cx="75" cy="182" rx="7" ry="3.2" transform="rotate(-28 75 182)"/>
+              <ellipse cx="185" cy="182" rx="7" ry="3.2" transform="rotate(28 185 182)"/>
+              <ellipse cx="108" cy="208" rx="7.5" ry="3.2" transform="rotate(-50 108 208)"/>
+              <ellipse cx="152" cy="208" rx="7.5" ry="3.2" transform="rotate(50 152 208)"/>
+              <ellipse cx="34" cy="214" rx="6.5" ry="3" transform="rotate(20 34 214)"/>
+              <ellipse cx="226" cy="214" rx="6.5" ry="3" transform="rotate(-20 226 214)"/>
+            </g>
           </svg>
         </div>
 
-        <div class="cover-subtitle" id="coverStatus">Wedding Invitation</div>
+        <!-- Top Envelope Flap with White Botanical Vine Art -->
+        <div class="env-flap">
+          <svg class="env-floral-svg" viewBox="0 0 260 152" preserveAspectRatio="none">
+            <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity="0.94">
+              <path d="M130 144 C105 95, 58 72, 22 42" stroke-width="1.8"/>
+              <path d="M130 144 C155 95, 202 72, 238 42" stroke-width="1.8"/>
+              <path d="M130 144 C112 88, 92 46, 78 14" stroke-width="1.6"/>
+              <path d="M130 144 C148 88, 168 46, 182 14" stroke-width="1.6"/>
+              <path d="M130 144 L130 18" stroke-width="1.5"/>
+            </g>
+            <g fill="#ffffff" opacity="0.96">
+              <!-- Upper Left Flower -->
+              <circle cx="48" cy="46" r="10"/><circle cx="39" cy="40" r="6.5"/><circle cx="57" cy="40" r="6.5"/><circle cx="41" cy="53" r="6.5"/><circle cx="55" cy="53" r="6.5"/>
+              <circle cx="48" cy="46" r="3.2" fill="#8c9e78"/>
+
+              <!-- Upper Right Flower -->
+              <circle cx="212" cy="46" r="10"/><circle cx="203" cy="40" r="6.5"/><circle cx="221" cy="40" r="6.5"/><circle cx="205" cy="53" r="6.5"/><circle cx="219" cy="53" r="6.5"/>
+              <circle cx="212" cy="46" r="3.2" fill="#8c9e78"/>
+
+              <!-- Mid-Flap Blossoms -->
+              <circle cx="92" cy="68" r="8.5"/><circle cx="84" cy="63" r="5.5"/><circle cx="100" cy="63" r="5.5"/><circle cx="85" cy="74" r="5.5"/><circle cx="99" cy="74" r="5.5"/>
+              <circle cx="92" cy="68" r="2.8" fill="#8c9e78"/>
+
+              <circle cx="168" cy="68" r="8.5"/><circle cx="160" cy="63" r="5.5"/><circle cx="176" cy="63" r="5.5"/><circle cx="161" cy="74" r="5.5"/><circle cx="175" cy="74" r="5.5"/>
+              <circle cx="168" cy="68" r="2.8" fill="#8c9e78"/>
+
+              <!-- Top Center Crown Flower -->
+              <circle cx="130" cy="36" r="8"/><circle cx="123" cy="31" r="5.2"/><circle cx="137" cy="31" r="5.2"/><circle cx="124" cy="42" r="5.2"/><circle cx="136" cy="42" r="5.2"/>
+              <circle cx="130" cy="36" r="2.6" fill="#8c9e78"/>
+
+              <!-- Botanical Leaves -->
+              <ellipse cx="70" cy="94" rx="7.5" ry="3.2" transform="rotate(32 70 94)"/>
+              <ellipse cx="190" cy="94" rx="7.5" ry="3.2" transform="rotate(-32 190 94)"/>
+              <ellipse cx="108" cy="36" rx="7" ry="3" transform="rotate(45 108 36)"/>
+              <ellipse cx="152" cy="36" rx="7" ry="3" transform="rotate(-45 152 36)"/>
+              <ellipse cx="32" cy="76" rx="6.5" ry="3" transform="rotate(-18 32 76)"/>
+              <ellipse cx="228" cy="76" rx="6.5" ry="3" transform="rotate(18 228 76)"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Ivory Wax Seal Stamped H & R -->
+        <div class="wax-seal">
+          <span class="wax-monogram">H &amp; R</span>
+        </div>
       </div>
 
-      <!-- Center Couple Names & Dates -->
-      <div class="cover-middle">
-        <div class="cover-names">
-          Hari Priya
-          <span class="cover-amp">&amp;</span>
-          Ram Nived
-        </div>
-        <div class="cover-date-tag">10th – 12th December 2026</div>
-      </div>
-
-      <!-- Bottom Wax Seal & Open Button -->
-      <div class="cover-bottom">
-        <div class="seal-btn-wrap">
-          <div class="wax-seal">H&amp;R</div>
-          <button type="button" class="open-clasp" id="openBtn">Open Invitation</button>
-          <div class="tap-hint" id="coverHint">Tap to unfold our celebration</div>
-        </div>
+      <!-- Calligraphy Caption Below Envelope -->
+      <div class="cover-caption">
+        <div class="youre-invited" id="coverTitle">You're Invited</div>
+        <div class="tap-envelope-hint" id="coverHint">Tap the envelope to open your invitation</div>
       </div>
     </div>
 
@@ -886,7 +945,7 @@
           </p>
           <a
             class="map-pill-btn"
-            href="https://maps.app.goo.gl/2SYX6prYkQAznVZYA"
+            href="https://www.google.com/maps/search/?api=1&query=MIG+248+Balaji+Nagar+Kukatpally+Hyderabad"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -1006,9 +1065,8 @@
   <script>
     (function () {
       var stage = document.getElementById('stage');
-      var openBtn = document.getElementById('openBtn');
       var coverOverlay = document.getElementById('coverOverlay');
-      var coverStatus = document.getElementById('coverStatus');
+      var coverTitle = document.getElementById('coverTitle');
       var coverHint = document.getElementById('coverHint');
       var booklet = document.getElementById('booklet');
       var closeInviteBtn = document.getElementById('closeInviteBtn');
@@ -1040,24 +1098,19 @@
 
       function closeEnvelope() {
         stage.classList.remove('opened');
-        coverStatus.textContent = 'With Warm Regards • Save the Date';
-        openBtn.textContent = 'Reopen Invitation';
-        coverHint.textContent = 'Thank you • Tap anytime to view again';
+        coverTitle.textContent = 'With Warm Regards';
+        coverHint.textContent = 'Thank you • Tap the envelope to view again';
 
         setTimeout(function () {
           goToPage(0);
-        }, 850);
-      }
-
-      if (openBtn) {
-        openBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          openEnvelope();
-        });
+        }, 750);
       }
 
       if (coverOverlay) {
         coverOverlay.addEventListener('click', openEnvelope);
+        coverOverlay.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') openEnvelope();
+        });
       }
 
       if (closeInviteBtn) {
