@@ -18,6 +18,7 @@
     :root {
       --ivory: #fcf8f0;
       --ivory-warm: #f4e8d3;
+      --sandal: #ead7b7;
       --maroon: #6e1d2f;
       --maroon-deep: #460e1b;
       --gold-light: #fff6d6;
@@ -74,6 +75,194 @@
       z-index: 0;
     }
 
+    /* ================= ROYAL TEMPLE-ARCH OPENING COVER ================= */
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 20px 26px;
+      background:
+        radial-gradient(circle at 50% 42%, #fffdf8 0%, #f7ebd6 58%, #ebd5b0 100%);
+      text-align: center;
+      visibility: visible;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.85s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    .stage.opened .cover-overlay {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Decorative SVG Temple Arch Frame on Cover */
+    .cover-arch-svg {
+      position: absolute;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-top, .cover-middle, .cover-bottom {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover-top {
+      margin-top: 8px;
+    }
+
+    .cover-mantras {
+      width: 86%;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(7.5px, 2vw, 9px);
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    /* Ganesha Crest Circle */
+    .cover-ganesha {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8e6 0%, #f0dcba 100%);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(150, 104, 25, 0.2);
+      margin-bottom: 6px;
+    }
+
+    .cover-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(8.5px, 2.2vw, 10px);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .cover-middle {
+      margin: auto 0;
+      padding: 0 12px;
+    }
+
+    .cover-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(38px, 10.5vw, 48px);
+      line-height: 2;
+      color: var(--maroon-deep);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .cover-amp {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(14px, 3.8vw, 17px);
+      font-weight: 700;
+      color: var(--gold-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 2px 0;
+    }
+
+    .cover-amp::before,
+    .cover-amp::after {
+      content: '';
+      height: 1px;
+      width: 36px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .cover-date-tag {
+      margin-top: 10px;
+      padding: 4px 16px;
+      border-top: 1px solid rgba(207, 160, 69, 0.65);
+      border-bottom: 1px solid rgba(207, 160, 69, 0.65);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(10px, 2.6vw, 11.5px);
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--maroon);
+    }
+
+    /* Gold Wax Seal & Open Invitation Button */
+    .seal-btn-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wax-seal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffe999 0%, #d4a13b 55%, #966819 100%);
+      border: 2px solid #fff8dc;
+      box-shadow:
+        0 0 0 3px rgba(207, 160, 69, 0.45),
+        0 8px 18px rgba(70, 14, 27, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--maroon-deep);
+      letter-spacing: 0.5px;
+    }
+
+    .open-clasp {
+      padding: 9px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: var(--gold-light);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(10px, 2.7vw, 11.5px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(70, 14, 27, 0.3);
+      animation: pulseSeal 2.2s infinite ease-in-out;
+    }
+
+    .open-clasp:active {
+      transform: scale(0.95);
+    }
+
+    .tap-hint {
+      font-size: clamp(10.5px, 2.7vw, 11.5px);
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(70, 14, 27, 0.3); }
+      50% { transform: scale(1.04); box-shadow: 0 10px 26px rgba(207, 160, 69, 0.55); }
+    }
+
     /* ================= INNER MULTI-PAGE BOOKLET ================= */
     .booklet {
       position: absolute;
@@ -86,7 +275,7 @@
         inset 0 0 0 5px rgba(158, 113, 33, 0.4);
       overflow: hidden;
       opacity: 0;
-      transform: scale(0.96);
+      transform: scale(0.97);
       transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
@@ -94,7 +283,7 @@
     .stage.opened .booklet {
       opacity: 1;
       transform: scale(1);
-      transition-delay: 0.3s;
+      transition-delay: 0.2s;
     }
 
     /* Individual Pages (No Scrolling - Slide Transitions) */
@@ -317,7 +506,6 @@
     .bg-mehandi { background-image: url('Mehandi.jpg'); }
     .bg-muhurtham { background-image: url('Muhurtham.jpg'); }
 
-    /* Absolute percentage placement so text stays locked inside each arch across all screens */
     .event-arch-matter {
       position: absolute;
       left: 50%;
@@ -330,18 +518,9 @@
       text-align: center;
     }
 
-    /* Individual vertical alignment tailored to each illustration's open space */
-    .bg-haldi .event-arch-matter {
-      top: 23.5%;
-    }
-
-    .bg-mehandi .event-arch-matter {
-      top: 32.5%;
-    }
-
-    .bg-muhurtham .event-arch-matter {
-      top: 24.5%;
-    }
+    .bg-haldi .event-arch-matter { top: 23.5%; }
+    .bg-mehandi .event-arch-matter { top: 32.5%; }
+    .bg-muhurtham .event-arch-matter { top: 24.5%; }
 
     .event-pill {
       display: inline-block;
@@ -352,7 +531,7 @@
       font-family: 'Montserrat', sans-serif;
       font-size: clamp(7.5px, 2vw, 8.8px);
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--gold-light);
       margin-bottom: 4px;
@@ -530,222 +709,101 @@
       border-color: var(--gold);
       padding: 6px 12px;
     }
-
-    /* ================= SILK CURTAIN & PEARL COVER ================= */
-    .cover-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      visibility: visible;
-      opacity: 1;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-
-    .stage.opened .cover-overlay {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition-delay: 0.85s;
-    }
-
-    .curtain {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 51%;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          #581424 0px,
-          #7b2036 14px,
-          #8f2841 24px,
-          #66182a 38px,
-          #470e1b 48px
-        );
-      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45);
-      transition: transform 1.15s cubic-bezier(0.65, 0, 0.35, 1);
-      z-index: 21;
-    }
-
-    .curtain.left {
-      left: 0;
-      border-right: 2px solid var(--gold);
-      transform: translateX(0%);
-    }
-
-    .curtain.right {
-      right: 0;
-      border-left: 2px solid var(--gold);
-      transform: translateX(0%);
-    }
-
-    .stage.opened .curtain.left {
-      transform: translateX(-102%);
-    }
-
-    .stage.opened .curtain.right {
-      transform: translateX(102%);
-    }
-
-    .pearl-toran {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: clamp(50px, 9vh, 66px);
-      z-index: 23;
-      pointer-events: none;
-      transform: translateY(0%);
-      transition: transform 0.95s ease;
-    }
-
-    .stage.opened .pearl-toran {
-      transform: translateY(-110%);
-    }
-
-    .cover-center {
-      position: relative;
-      z-index: 24;
-      width: 86%;
-      padding: clamp(20px, 3.2vh, 26px) 16px;
-      border-radius: 18px;
-      background: linear-gradient(165deg, #fcf8f0 0%, #f2e4cc 100%);
-      border: 2px solid var(--gold);
-      box-shadow:
-        0 0 0 4px rgba(252, 248, 240, 0.85),
-        0 0 0 5.5px var(--gold-deep),
-        0 18px 40px rgba(34, 6, 12, 0.55);
-      text-align: center;
-      transform: scale(1);
-      opacity: 1;
-      transition: transform 0.65s ease 0.25s, opacity 0.55s ease 0.25s;
-    }
-
-    .stage.opened .cover-center {
-      transform: scale(0.9);
-      opacity: 0;
-      transition-delay: 0s;
-    }
-
-    .cover-blessing {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(8.5px, 2.3vw, 10px);
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--gold-deep);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .cover-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(35px, 9.5vw, 44px);
-      line-height: 2;
-      color: var(--maroon-deep);
-    }
-
-    .cover-amp {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(13px, 3.6vw, 16px);
-      color: var(--gold-deep);
-      display: block;
-      margin: 2px 0;
-    }
-
-    .silk-ribbon {
-      position: relative;
-      margin: 14px -16px 6px;
-      height: 42px;
-      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
-      border-top: 1.5px solid var(--gold);
-      border-bottom: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .open-clasp {
-      padding: 8px 22px;
-      border-radius: 999px;
-      border: 2px solid #fff6d6;
-      background: linear-gradient(180deg, #f6d57e 0%, #c89128 100%);
-      color: var(--maroon-deep);
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(10px, 2.8vw, 11.5px);
-      font-weight: 900;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow:
-        0 0 0 3px var(--maroon-deep),
-        0 0 18px rgba(246, 213, 126, 0.7);
-      animation: pulseGold 2.2s infinite ease-in-out;
-    }
-
-    .open-clasp:active {
-      transform: scale(0.95);
-    }
-
-    .tap-hint {
-      margin-top: 8px;
-      font-size: clamp(10.5px, 2.8vw, 11.5px);
-      font-style: italic;
-      color: var(--ink-muted);
-    }
-
-    @keyframes pulseGold {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
   </style>
 </head>
 <body>
   <div class="stage" id="stage">
     <div class="zari-pattern"></div>
 
-    <!-- ================= SILK CURTAIN & PEARL COVER ================= -->
+    <!-- ================= ROYAL TEMPLE-ARCH OPENING COVER ================= -->
     <div class="cover-overlay" id="coverOverlay">
-      <div class="curtain left"></div>
-      <div class="curtain right"></div>
-
-      <svg class="pearl-toran" viewBox="0 0 400 72" preserveAspectRatio="none">
+      <!-- Ornate Gold Scalloped Temple Arch & Floral Border SVG -->
+      <svg class="cover-arch-svg" viewBox="0 0 360 640" preserveAspectRatio="none">
         <defs>
-          <radialGradient id="pearlGrad" cx="35%" cy="30%" r="65%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="55%" stop-color="#f5ebd6"/>
-            <stop offset="100%" stop-color="#c9b289"/>
-          </radialGradient>
+          <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e5be63"/>
+            <stop offset="50%" stop-color="#b58124"/>
+            <stop offset="100%" stop-color="#e5be63"/>
+          </linearGradient>
         </defs>
-        <path d="M0,0 Q50,55 100,0 Q150,55 200,0 Q250,55 300,0 Q350,55 400,0" fill="none" stroke="#e5b84b" stroke-width="2.5"/>
-        <path d="M0,0 Q50,38 100,0 Q150,38 200,0 Q250,38 300,0 Q350,38 400,0" fill="#460e1b" stroke="#cfa045" stroke-width="1.5"/>
-        <g fill="url(#pearlGrad)">
-          <circle cx="15" cy="14" r="3.2"/><circle cx="32" cy="23" r="3.5"/><circle cx="50" cy="27" r="4"/><circle cx="68" cy="23" r="3.5"/><circle cx="85" cy="14" r="3.2"/>
-          <circle cx="115" cy="14" r="3.2"/><circle cx="132" cy="23" r="3.5"/><circle cx="150" cy="27" r="4"/><circle cx="168" cy="23" r="3.5"/><circle cx="185" cy="14" r="3.2"/>
-          <circle cx="215" cy="14" r="3.2"/><circle cx="232" cy="23" r="3.5"/><circle cx="250" cy="27" r="4"/><circle cx="268" cy="23" r="3.5"/><circle cx="285" cy="14" r="3.2"/>
-          <circle cx="315" cy="14" r="3.2"/><circle cx="332" cy="23" r="3.5"/><circle cx="350" cy="27" r="4"/><circle cx="368" cy="23" r="3.5"/><circle cx="385" cy="14" r="3.2"/>
-          <circle cx="50" cy="36" r="2.8"/><circle cx="50" cy="44" r="3.6"/>
-          <circle cx="150" cy="36" r="2.8"/><circle cx="150" cy="44" r="3.6"/>
-          <circle cx="250" cy="36" r="2.8"/><circle cx="250" cy="44" r="3.6"/>
-          <circle cx="350" cy="36" r="2.8"/><circle cx="350" cy="44" r="3.6"/>
+        <!-- Outer Double Rectangular Frame -->
+        <rect x="4" y="4" width="352" height="632" rx="14" fill="none" stroke="url(#goldStroke)" stroke-width="2"/>
+        <rect x="10" y="10" width="340" height="620" rx="10" fill="none" stroke="url(#goldStroke)" stroke-width="0.9" stroke-dasharray="4 3"/>
+
+        <!-- Scalloped Temple Mandap Arch -->
+        <path
+          d="M 24 585 L 24 165 Q 24 125 62 112 Q 95 75 135 65 Q 165 36 180 28 Q 195 36 225 65 Q 265 75 298 112 Q 336 125 336 165 L 336 585 Q 180 612 24 585 Z"
+          fill="none"
+          stroke="url(#goldStroke)"
+          stroke-width="2.2"
+        />
+        <path
+          d="M 31 579 L 31 168 Q 31 132 67 119 Q 99 84 137 74 Q 166 46 180 39 Q 194 46 223 74 Q 261 84 293 119 Q 329 132 329 168 L 329 579 Q 180 604 31 579 Z"
+          fill="none"
+          stroke="url(#goldStroke)"
+          stroke-width="0.9"
+        />
+
+        <!-- Decorative Lotus/Kalash Finial at Arch Peak -->
+        <circle cx="180" cy="22" r="4.5" fill="#cfa045"/>
+        <path d="M172 28 Q180 14 188 28" fill="none" stroke="#966819" stroke-width="1.5"/>
+
+        <!-- Corner Marigold & Mango-Leaf Garlands -->
+        <g opacity="0.9">
+          <circle cx="28" cy="28" r="7" fill="#e89b25"/><circle cx="28" cy="28" r="3" fill="#6e1d2f"/>
+          <circle cx="44" cy="22" r="5.5" fill="#f2b844"/>
+          <circle cx="22" cy="44" r="5.5" fill="#f2b844"/>
+
+          <circle cx="332" cy="28" r="7" fill="#e89b25"/><circle cx="332" cy="28" r="3" fill="#6e1d2f"/>
+          <circle cx="316" cy="22" r="5.5" fill="#f2b844"/>
+          <circle cx="338" cy="44" r="5.5" fill="#f2b844"/>
+
+          <circle cx="28" cy="612" r="7" fill="#e89b25"/><circle cx="28" cy="612" r="3" fill="#6e1d2f"/>
+          <circle cx="44" cy="618" r="5.5" fill="#f2b844"/>
+          <circle cx="22" cy="596" r="5.5" fill="#f2b844"/>
+
+          <circle cx="332" cy="612" r="7" fill="#e89b25"/><circle cx="332" cy="612" r="3" fill="#6e1d2f"/>
+          <circle cx="316" cy="618" r="5.5" fill="#f2b844"/>
+          <circle cx="338" cy="596" r="5.5" fill="#f2b844"/>
         </g>
       </svg>
 
-      <div class="cover-center">
-        <div class="cover-blessing" id="coverStatus">Shubhamasthu • Wedding Invitation</div>
+      <!-- Top Mantras & Ganesha Emblem -->
+      <div class="cover-top">
+        <div class="cover-mantras">
+          <span>Srirasthu</span>
+          <span>Shubhamasthu</span>
+          <span>Kalyanamasthu</span>
+        </div>
+
+        <div class="cover-ganesha">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <path d="M32 13 C25 13 21 18 21 24 C21 28 24 31 28 32 C25 35 24 41 28 45 C31 48 37 47 38 43 C39 40 36 39 34 40 C32 41 31 39 32 36 C33 33 38 31 40 27 C42 22 39 13 32 13 Z" fill="#6e1d2f"/>
+            <path d="M25 11 L32 6 L39 11" stroke="#966819" stroke-width="2.2" fill="none"/>
+            <circle cx="32" cy="18" r="1.6" fill="#cfa045"/>
+          </svg>
+        </div>
+
+        <div class="cover-subtitle" id="coverStatus">Wedding Invitation</div>
+      </div>
+
+      <!-- Center Couple Names & Dates -->
+      <div class="cover-middle">
         <div class="cover-names">
           Hari Priya
           <span class="cover-amp">&amp;</span>
           Ram Nived
         </div>
+        <div class="cover-date-tag">10th – 12th December 2026</div>
+      </div>
 
-        <div class="silk-ribbon">
+      <!-- Bottom Wax Seal & Open Button -->
+      <div class="cover-bottom">
+        <div class="seal-btn-wrap">
+          <div class="wax-seal">H&amp;R</div>
           <button type="button" class="open-clasp" id="openBtn">Open Invitation</button>
+          <div class="tap-hint" id="coverHint">Tap to unfold our celebration</div>
         </div>
-        <div class="tap-hint" id="coverHint">Tap to part the curtains &amp; unfold</div>
       </div>
     </div>
 
@@ -816,7 +874,7 @@
         </div>
       </section>
 
-      <!-- PAGE 2: DAY 1 - PELLIKUTURU & HALDI (Aligned in upper-middle arch) -->
+      <!-- PAGE 2: DAY 1 - PELLIKUTURU & HALDI -->
       <section class="page event-page bg-haldi" data-step="1">
         <div class="event-arch-matter">
           <span class="event-pill">10th December 2026</span>
@@ -842,7 +900,7 @@
         </div>
       </section>
 
-      <!-- PAGE 3: DAY 2 - MEHANDI & CARNIVAL (Aligned below umbrellas in middle arch) -->
+      <!-- PAGE 3: DAY 2 - MEHANDI & CARNIVAL -->
       <section class="page event-page bg-mehandi" data-step="2">
         <div class="event-arch-matter">
           <span class="event-pill">11th December 2026</span>
@@ -868,7 +926,7 @@
         </div>
       </section>
 
-      <!-- PAGE 4: DAY 3 - PELLI MUHURTHAM (Aligned inside grand floral arch) -->
+      <!-- PAGE 4: DAY 3 - PELLI MUHURTHAM -->
       <section class="page event-page bg-muhurtham" data-step="3">
         <div class="event-arch-matter">
           <span class="event-pill">12th December 2026</span>
@@ -988,7 +1046,7 @@
 
         setTimeout(function () {
           goToPage(0);
-        }, 900);
+        }, 850);
       }
 
       if (openBtn) {
