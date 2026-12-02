@@ -304,34 +304,43 @@
       opacity: 0.9;
     }
 
-    /* ================= PHOTO EVENT PAGES (MATTER IN TOP-TO-MIDDLE ARCH) ================= */
+    /* ================= PHOTO EVENT PAGES (PERCENTAGE-CALIBRATED ARCH ALIGNMENT) ================= */
     .event-page {
       padding: 0 16px 12px;
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
-      justify-content: space-between;
+      justify-content: flex-end;
     }
 
     .bg-haldi { background-image: url('haldi.jpg'); }
     .bg-mehandi { background-image: url('Mehandi.jpg'); }
     .bg-muhurtham { background-image: url('Muhurtham.jpg'); }
 
-    /* Positioned directly inside the clear cream upper-middle arch of each illustration */
+    /* Absolute percentage placement so text stays locked inside each arch across all screens */
     .event-arch-matter {
-      position: relative;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 3;
-      width: 78%;
-      margin-top: clamp(122px, 21vh, 152px);
+      width: 72%;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
 
-    /* Slightly lower arch clearance on Mehandi due to hanging umbrellas */
+    /* Individual vertical alignment tailored to each illustration's open space */
+    .bg-haldi .event-arch-matter {
+      top: 23.5%;
+    }
+
     .bg-mehandi .event-arch-matter {
-      margin-top: clamp(142px, 24vh, 174px);
+      top: 32.5%;
+    }
+
+    .bg-muhurtham .event-arch-matter {
+      top: 24.5%;
     }
 
     .event-pill {
@@ -341,38 +350,38 @@
       background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
       border: 1px solid var(--gold);
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(8px, 2.1vw, 9px);
+      font-size: clamp(7.5px, 2vw, 8.8px);
       font-weight: 600;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--gold-light);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       box-shadow: 0 2px 8px rgba(70, 14, 27, 0.22);
     }
 
     .event-title {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(16px, 4.4vw, 21px);
+      font-size: clamp(15px, 4.2vw, 19.5px);
       font-weight: 900;
       color: var(--maroon-deep);
-      line-height: 1.15;
+      line-height: 1.12;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .event-timing {
-      font-size: clamp(13px, 3.4vw, 15px);
+      font-size: clamp(12.5px, 3.3vw, 14.5px);
       font-weight: 700;
       color: var(--gold-deep);
-      margin: 2px 0 4px;
+      margin: 2px 0 3px;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .event-location {
-      font-size: clamp(11.5px, 3vw, 13px);
+      font-size: clamp(11px, 2.85vw, 12.5px);
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.22;
-      margin-bottom: 8px;
+      line-height: 1.18;
+      margin-bottom: 7px;
       text-shadow: 0 1px 2px rgba(255, 252, 245, 0.98);
     }
 
@@ -380,14 +389,14 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: linear-gradient(180deg, #fff5d1 0%, #e0b24c 100%);
       color: var(--maroon-deep);
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(8px, 2.1vw, 9px);
+      font-size: clamp(7.5px, 2vw, 8.8px);
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       text-decoration: none;
       border: 1px solid var(--gold-deep);
@@ -807,7 +816,7 @@
         </div>
       </section>
 
-      <!-- PAGE 2: DAY 1 - PELLIKUTURU & HALDI (Matter placed inside the upper-middle arch) -->
+      <!-- PAGE 2: DAY 1 - PELLIKUTURU & HALDI (Aligned in upper-middle arch) -->
       <section class="page event-page bg-haldi" data-step="1">
         <div class="event-arch-matter">
           <span class="event-pill">10th December 2026</span>
@@ -833,7 +842,7 @@
         </div>
       </section>
 
-      <!-- PAGE 3: DAY 2 - MEHANDI & CARNIVAL (Matter placed inside the upper-middle arch) -->
+      <!-- PAGE 3: DAY 2 - MEHANDI & CARNIVAL (Aligned below umbrellas in middle arch) -->
       <section class="page event-page bg-mehandi" data-step="2">
         <div class="event-arch-matter">
           <span class="event-pill">11th December 2026</span>
@@ -859,7 +868,7 @@
         </div>
       </section>
 
-      <!-- PAGE 4: DAY 3 - PELLI MUHURTHAM (Matter placed inside the upper-middle arch) -->
+      <!-- PAGE 4: DAY 3 - PELLI MUHURTHAM (Aligned inside grand floral arch) -->
       <section class="page event-page bg-muhurtham" data-step="3">
         <div class="event-arch-matter">
           <span class="event-pill">12th December 2026</span>
