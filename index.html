@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Wedding Invitation | Hari Priya &amp; Ram Nived</title>
 
   <!-- WhatsApp / Social Link Preview -->
@@ -12,889 +12,1040 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-deep: #140508;
-      --crimson-dark: #2c070e;
-      --crimson: #660d1f;
-      --gold-light: #fff3c9;
-      --gold: #e2b44b;
-      --gold-deep: #b38022;
-      --ivory: #fbf6ec;
-      --ivory-soft: #f2e6d0;
-      --text-dark: #2a0b11;
-      --text-muted: #5c323a;
+      /* Warm Ivory, Antique Gold & Royal Maroon Palette */
+      --bg-outer: #efe4d2;
+      --ivory: #fcf8f0;
+      --ivory-warm: #f4e8d3;
+      --sandal: #e8d5b5;
+      --maroon: #6e1d2f;
+      --maroon-deep: #4a101e;
+      --gold-light: #fff6d6;
+      --gold: #cfa045;
+      --gold-deep: #9e7121;
+      --ink: #38141c;
+      --ink-muted: #6b434b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background-color: var(--bg-deep);
-      color: var(--ivory);
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #f7efe2 0%, #dfd0b8 100%);
       font-family: 'Cormorant Garamond', Georgia, serif;
-      overflow-x: hidden;
-      line-height: 1.6;
+      color: var(--ink);
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Compact 9:16 Portrait Stage */
+    .stage {
+      position: relative;
+      height: min(94dvh, 740px);
+      width: min(95vw, calc(min(94dvh, 740px) * 9 / 16));
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(165deg, var(--ivory) 0%, var(--ivory-warm) 100%);
+      box-shadow:
+        0 20px 55px rgba(74, 16, 30, 0.25),
+        0 0 0 1.5px rgba(207, 160, 69, 0.55);
     }
 
     /* Subtle Mandala / Zari Texture */
-    .zari-bg {
+    .zari-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      pointer-events: none;
       background-image:
-        radial-gradient(circle at 20px 20px, rgba(226, 180, 75, 0.08) 1.5px, transparent 1.6px),
-        radial-gradient(circle at 40px 40px, rgba(226, 180, 75, 0.05) 1px, transparent 1.1px);
-      background-size: 40px 40px;
+        radial-gradient(circle at 14px 14px, #cfa045 1.3px, transparent 1.4px),
+        radial-gradient(circle at 28px 28px, #cfa045 0.9px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 0;
     }
 
-    /* ================= HERO COVER SECTION ================= */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      width: 100%;
+    /* ================= INNER MULTI-PAGE BOOKLET ================= */
+    .booklet {
+      position: absolute;
+      inset: 9px;
+      border-radius: 15px;
+      background: linear-gradient(165deg, var(--ivory) 0%, var(--ivory-warm) 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow:
+        inset 0 0 0 4px var(--ivory),
+        inset 0 0 0 5px rgba(158, 113, 33, 0.4);
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .stage.opened .booklet {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 0.3s;
+    }
+
+    /* Individual Pages (No Scrolling - Slide Transitions) */
+    .page {
+      position: absolute;
+      inset: 0;
+      padding: 14px 16px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      padding: 36px 20px 84px;
-      background-image: url('Muhurtham.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: scroll;
       overflow: hidden;
+      opacity: 0;
+      transform: translateX(100%);
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.45s ease;
+      z-index: 2;
     }
 
-    .hero::before {
+    .page.active {
+      opacity: 1;
+      transform: translateX(0%);
+      pointer-events: auto;
+      z-index: 4;
+    }
+
+    .page.prev {
+      opacity: 0;
+      transform: translateX(-100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Corner Temple Filigree */
+    .corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+      opacity: 0.85;
+      z-index: 10;
+    }
+    .corner.tl { top: 6px; left: 6px; }
+    .corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    /* Page Dots Indicator */
+    .page-dots {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      z-index: 12;
+      background: rgba(252, 248, 240, 0.82);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(207, 160, 69, 0.5);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(110, 29, 47, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 16px;
+      border-radius: 999px;
+      background: var(--maroon);
+    }
+
+    /* ================= PAGE 1: COUPLE, FAMILIES & COUNTDOWN ================= */
+    .p1-top {
+      margin-top: 18px;
+      width: 100%;
+    }
+
+    .mantras {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(7.5px, 2vw, 9px);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--maroon);
+      padding: 0 6px;
+    }
+
+    .invite-heading {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(12px, 3.2vw, 14.5px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--maroon);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .solicit-text {
+      font-size: clamp(11px, 2.8vw, 12.5px);
+      line-height: 1.25;
+      color: var(--ink-muted);
+      font-style: italic;
+      max-width: 95%;
+    }
+
+    .couple-section {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(207, 160, 69, 0.45);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .prefix {
+      font-size: clamp(9.5px, 2.5vw, 11px);
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 0.5px;
+    }
+
+    .couple-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(27px, 7.5vw, 35px);
+      line-height: 1.02;
+      color: var(--maroon-deep);
+    }
+
+    .parents-sub {
+      font-size: clamp(10px, 2.6vw, 11.5px);
+      line-height: 1.2;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .weds-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold-deep);
+    }
+
+    .weds-divider::before,
+    .weds-divider::after {
+      content: '';
+      height: 1px;
+      width: 34px;
+      background: rgba(158, 113, 33, 0.45);
+    }
+
+    /* Live Countdown */
+    .countdown-wrap {
+      width: 100%;
+    }
+
+    .countdown-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+    }
+
+    .countdown-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cd-box {
+      min-width: clamp(46px, 12vw, 56px);
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 4px 4px;
+      color: var(--gold-light);
+      box-shadow: 0 3px 8px rgba(74, 16, 30, 0.2);
+    }
+
+    .cd-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(12px, 3.2vw, 14.5px);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .cd-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.9;
+    }
+
+    /* ================= PHOTO EVENT PAGES (2, 3, 4 - NO BLACK BOX) ================= */
+    .event-page {
+      padding: 0;
+      background-size: cover;
+      background-position: center;
+      justify-content: flex-end;
+    }
+
+    /* Gentle bottom-only gradient so the photo shines clearly on top */
+    .event-page::before {
       content: '';
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(20, 5, 8, 0.72) 0%,
-        rgba(44, 7, 14, 0.48) 45%,
-        rgba(20, 5, 8, 0.94) 100%
+        rgba(0, 0, 0, 0.02) 0%,
+        rgba(0, 0, 0, 0.08) 46%,
+        rgba(38, 9, 16, 0.78) 100%
       );
       z-index: 1;
     }
 
-    .hero-frame {
-      position: absolute;
-      inset: 14px;
-      border: 1px solid rgba(226, 180, 75, 0.55);
-      pointer-events: none;
-      z-index: 2;
-    }
+    .bg-haldi { background-image: url('haldi.jpg'); }
+    .bg-mehandi { background-image: url('Mehandi.jpg'); }
+    .bg-muhurtham { background-image: url('Muhurtham.jpg'); }
 
-    .hero-frame::after {
-      content: '';
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(226, 180, 75, 0.25);
-    }
-
-    .hero-top, .hero-center, .hero-bottom {
+    /* Matter placed directly on the image without any floating card */
+    .event-overlay-content {
       position: relative;
       z-index: 3;
-      max-width: 760px;
       width: 100%;
-    }
-
-    .mantras {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(10px, 2.5vw, 13px);
-      letter-spacing: 3px;
-      color: var(--gold-light);
-      text-transform: uppercase;
+      padding: 16px 16px 12px;
       display: flex;
-      justify-content: center;
-      gap: clamp(14px, 4vw, 34px);
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
 
-    .ganesha-emblem {
-      margin: 14px auto 4px;
-      width: 48px;
-      height: 48px;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
-    }
-
-    .hero-subtitle {
+    .event-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(252, 248, 240, 0.92);
+      border: 1px solid var(--gold);
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(10px, 2.4vw, 12px);
-      font-weight: 500;
-      letter-spacing: 4px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--maroon-deep);
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .event-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(19px, 5.2vw, 24px);
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1.15;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 4px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .event-timing {
+      font-size: clamp(14px, 3.8vw, 16.5px);
+      font-weight: 700;
+      color: #ffd97d;
+      margin: 3px 0 6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .event-location {
+      font-size: clamp(12.5px, 3.3vw, 14px);
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      max-width: 94%;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98), 0 3px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .map-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fff3c4 0%, #dfb04a 100%);
+      color: var(--maroon-deep);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
       margin-bottom: 10px;
     }
 
-    .hero-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(50px, 12vw, 88px);
-      line-height: 1.05;
-      background: linear-gradient(180deg, #fff8dc 0%, #e5b84b 55%, #b8831f 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.85));
-      margin: 6px 0;
-    }
-
-    .hero-amp {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(20px, 4.5vw, 30px);
-      display: block;
-      margin: -4px 0;
-    }
-
-    .hero-date-pill {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 8px 26px;
-      border-top: 1px solid var(--gold);
-      border-bottom: 1px solid var(--gold);
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(13px, 3vw, 17px);
-      letter-spacing: 2.5px;
-      color: var(--gold-light);
-      background: rgba(20, 5, 8, 0.55);
-      backdrop-filter: blur(4px);
-    }
-
-    .scroll-cue {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      color: var(--gold-light);
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      opacity: 0.85;
-      animation: floatCue 2.4s infinite ease-in-out;
-    }
-
-    @keyframes floatCue {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-
-    /* ================= SECTION COMMONS ================= */
-    .section-wrap {
-      padding: clamp(56px, 9vw, 90px) 20px;
-      max-width: 980px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .sec-kicker {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .sec-title {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(24px, 5.5vw, 38px);
-      font-weight: 700;
-      color: var(--gold-light);
-      letter-spacing: 1.5px;
-      margin-bottom: 14px;
-    }
-
-    .gold-divider {
-      width: 140px;
-      height: 16px;
-      margin: 0 auto 28px;
-      display: block;
-    }
-
-    /* ================= COUPLE & FAMILIES SECTION ================= */
-    .families-section {
-      background: linear-gradient(180deg, #140508 0%, #24070d 50%, #140508 100%);
-      border-top: 1px solid rgba(226, 180, 75, 0.25);
-      border-bottom: 1px solid rgba(226, 180, 75, 0.25);
-    }
-
-    .solicit-lead {
-      font-size: clamp(18px, 3.6vw, 23px);
-      font-style: italic;
-      color: var(--ivory-soft);
-      max-width: 680px;
-      margin: 0 auto 38px;
-    }
-
-    .couple-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .family-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(251, 246, 236, 0.97) 0%, rgba(242, 230, 208, 0.97) 100%);
-      color: var(--text-dark);
-      border-radius: 16px;
-      padding: 34px 24px;
-      border: 2px solid var(--gold);
-      box-shadow:
-        inset 0 0 0 5px var(--ivory),
-        inset 0 0 0 6.5px rgba(179, 128, 34, 0.45),
-        0 16px 40px rgba(0, 0, 0, 0.55);
-    }
-
-    .role-tag {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-      margin-bottom: 6px;
-    }
-
-    .person-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--crimson);
-    }
-
-    .person-name {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(38px, 7vw, 48px);
-      color: var(--crimson-dark);
-      line-height: 1.1;
-      margin: 4px 0 12px;
-    }
-
-    .parents-label {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--gold-deep);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .parents-names {
-      font-size: clamp(16px, 3vw, 18.5px);
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.4;
-    }
-
-    /* ================= FULL-BLEED PHOTO EVENT CARDS ================= */
-    .events-section {
-      padding: clamp(56px, 9vw, 90px) 16px;
-      max-width: 1040px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .events-stack {
+    /* ================= PAGE 5: BLESSINGS, CONTACT & CLOSING ================= */
+    .p5-wrap {
+      margin-top: 20px;
+      width: 100%;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 34px;
-      margin-top: 16px;
+      justify-content: space-around;
+      align-items: center;
     }
 
-    .event-banner {
-      position: relative;
-      min-height: 440px;
-      border-radius: 20px;
-      overflow: hidden;
-      background-size: cover;
-      background-position: center;
-      border: 1.5px solid rgba(226, 180, 75, 0.65);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+    .p5-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(15px, 4vw, 18px);
+      font-weight: 700;
+      color: var(--maroon);
+      letter-spacing: 1.5px;
+    }
+
+    .p5-quote {
+      font-size: clamp(13px, 3.4vw, 15px);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+      padding: 8px 10px;
+      border-top: 1px solid rgba(158, 113, 33, 0.4);
+      border-bottom: 1px solid rgba(158, 113, 33, 0.4);
+    }
+
+    .contact-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(207, 160, 69, 0.55);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-phone {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(13px, 3.5vw, 15px);
+      font-weight: 700;
+      color: var(--maroon-deep);
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-action {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .mini-call {
+      border: 1px solid var(--maroon);
+      color: var(--maroon);
+      background: transparent;
+    }
+
+    .mini-wa {
+      background: var(--maroon);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    .compliments-footer {
+      font-size: clamp(11px, 2.9vw, 12.5px);
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    /* ================= SHARED PAGE NAVIGATION BAR ================= */
+    .nav-row {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(28px, 6vw, 54px) clamp(18px, 5vw, 42px);
-      transition: transform 0.35s ease;
+      gap: 8px;
+      z-index: 5;
     }
 
-    .event-banner:hover {
-      transform: translateY(-3px);
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: var(--gold-light);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(8.5px, 2.3vw, 9.8px);
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
     }
 
-    /* Dark vignette & scrim so white/gold matter stands out clearly over photo */
-    .event-banner::before {
-      content: '';
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nav-btn.ghost {
+      background: rgba(252, 248, 240, 0.88);
+      color: var(--maroon-deep);
+      border-color: var(--gold);
+      padding: 6px 12px;
+    }
+
+    /* ================= SILK CURTAIN & PEARL COVER ================= */
+    .cover-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(
-        circle at center,
-        rgba(22, 5, 9, 0.62) 0%,
-        rgba(18, 4, 7, 0.84) 100%
-      );
-      z-index: 1;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
-    /* Inner Fine Gold Border inside each Event Banner */
-    .event-banner::after {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(226, 180, 75, 0.45);
-      border-radius: 12px;
+    .stage.opened .cover-overlay {
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      z-index: 2;
+      transition-delay: 0.85s;
     }
 
-    /* Specific Event Background Images from GitHub */
-    .event-haldi {
-      background-image: url('haldi.jpg');
+    /* Left & Right Pleated Warm Sandalwood & Maroon Curtains */
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 51%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #581424 0px,
+          #7b2036 14px,
+          #8f2841 24px,
+          #66182a 38px,
+          #470e1b 48px
+        );
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45);
+      transition: transform 1.15s cubic-bezier(0.65, 0, 0.35, 1);
+      z-index: 21;
     }
 
-    .event-mehandi {
-      background-image: url('Mehandi.jpg');
+    .curtain.left {
+      left: 0;
+      border-right: 2px solid var(--gold);
+      transform: translateX(0%);
     }
 
-    .event-muhurtham {
-      background-image: url('Muhurtham.jpg');
+    .curtain.right {
+      right: 0;
+      border-left: 2px solid var(--gold);
+      transform: translateX(0%);
     }
 
-    .event-content {
-      position: relative;
-      z-index: 3;
-      max-width: 620px;
+    .stage.opened .curtain.left {
+      transform: translateX(-102%);
+    }
+
+    .stage.opened .curtain.right {
+      transform: translateX(102%);
+    }
+
+    /* Top Pearl Toran Valance */
+    .pearl-toran {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
-      background: rgba(24, 5, 10, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(226, 180, 75, 0.38);
-      border-radius: 16px;
-      padding: clamp(24px, 5vw, 36px) clamp(18px, 4vw, 32px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      height: clamp(50px, 9vh, 66px);
+      z-index: 23;
+      pointer-events: none;
+      transform: translateY(0%);
+      transition: transform 0.95s ease;
     }
 
-    .event-day-badge {
-      display: inline-block;
-      padding: 5px 16px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #8f142d 0%, #4b0714 100%);
-      border: 1px solid var(--gold);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 12px;
+    .stage.opened .pearl-toran {
+      transform: translateY(-110%);
     }
 
-    .event-name {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(22px, 5vw, 34px);
-      font-weight: 700;
-      color: var(--gold-light);
-      line-height: 1.2;
-      margin-bottom: 8px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
-    }
-
-    .event-time {
-      font-size: clamp(18px, 3.8vw, 22px);
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-
-    .event-venue-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: rgba(251, 246, 236, 0.72);
-      margin-bottom: 4px;
-    }
-
-    .event-venue {
-      font-size: clamp(16px, 3.3vw, 19px);
-      color: var(--ivory);
-      line-height: 1.45;
-      margin-bottom: 20px;
-    }
-
-    .event-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #f5d37a 0%, #c68f26 100%);
-      color: #2b050c;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid #fff3c9;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: rgba(20, 5, 8, 0.6);
-      color: var(--gold-light);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid var(--gold);
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .btn-outline:hover {
-      background: rgba(102, 13, 31, 0.75);
-    }
-
-    /* ================= COUNTDOWN SECTION ================= */
-    .countdown-section {
-      background: radial-gradient(circle at center, #380913 0%, #140508 100%);
-      border-top: 1px solid rgba(226, 180, 75, 0.25);
-      border-bottom: 1px solid rgba(226, 180, 75, 0.25);
-    }
-
-    .cd-grid {
-      display: flex;
-      justify-content: center;
-      gap: clamp(10px, 3vw, 22px);
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .cd-card {
-      min-width: clamp(74px, 18vw, 110px);
-      padding: 18px 12px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(102, 13, 31, 0.55) 0%, rgba(28, 5, 10, 0.85) 100%);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    }
-
-    .cd-val {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(26px, 6vw, 40px);
-      font-weight: 700;
-      color: var(--gold-light);
-      line-height: 1.1;
-    }
-
-    .cd-unit {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-top: 6px;
-    }
-
-    /* ================= RSVP & CONTACT FOOTER ================= */
-    .footer-section {
-      padding: 64px 20px 100px;
-      max-width: 780px;
-      margin: 0 auto;
+    /* Center Ivory & Gold Crest Card on Cover */
+    .cover-center {
+      position: relative;
+      z-index: 24;
+      width: 86%;
+      padding: clamp(20px, 3.2vh, 26px) 16px;
+      border-radius: 18px;
+      background: linear-gradient(165deg, #fcf8f0 0%, #f2e4cc 100%);
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 0 0 4px rgba(252, 248, 240, 0.85),
+        0 0 0 5.5px var(--gold-deep),
+        0 18px 40px rgba(34, 6, 12, 0.55);
       text-align: center;
+      transform: scale(1);
+      opacity: 1;
+      transition: transform 0.65s ease 0.25s, opacity 0.55s ease 0.25s;
     }
 
-    .blessing-note {
-      font-size: clamp(19px, 3.8vw, 24px);
-      font-style: italic;
-      color: var(--gold-light);
-      margin-bottom: 28px;
+    .stage.opened .cover-center {
+      transform: scale(0.9);
+      opacity: 0;
+      transition-delay: 0s;
     }
 
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin: 24px 0 34px;
-    }
-
-    .contact-card {
-      background: rgba(251, 246, 236, 0.06);
-      border: 1px solid rgba(226, 180, 75, 0.45);
-      border-radius: 14px;
-      padding: 20px 16px;
-    }
-
-    .contact-num {
+    .cover-blessing {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 19px;
+      font-size: clamp(8.5px, 2.3vw, 10px);
       font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 12px;
-      letter-spacing: 1px;
-    }
-
-    .contact-btns {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .compliments-line {
-      font-size: 16px;
-      font-style: italic;
-      color: rgba(251, 246, 236, 0.78);
-      margin-top: 24px;
-    }
-
-    /* ================= FLOATING BOTTOM NAV ================= */
-    .bottom-nav {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: flex;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(24, 5, 10, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(226, 180, 75, 0.55);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-    }
-
-    .bottom-nav a {
-      color: var(--gold-light);
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 1.2px;
+      letter-spacing: 2px;
+      color: var(--gold-deep);
       text-transform: uppercase;
-      padding: 7px 12px;
-      border-radius: 999px;
-      transition: background 0.2s ease, color 0.2s ease;
+      margin-bottom: 8px;
     }
 
-    .bottom-nav a:hover {
-      background: var(--gold);
-      color: #26050b;
-      font-weight: 600;
+    .cover-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(35px, 9.5vw, 44px);
+      line-height: 1.08;
+      color: var(--maroon-deep);
+    }
+
+    .cover-amp {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(13px, 3.6vw, 16px);
+      color: var(--gold-deep);
+      display: block;
+      margin: 2px 0;
+    }
+
+    /* Silk Ribbon & Clasp */
+    .silk-ribbon {
+      position: relative;
+      margin: 14px -16px 6px;
+      height: 42px;
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      border-top: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .open-clasp {
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 2px solid #fff6d6;
+      background: linear-gradient(180deg, #f6d57e 0%, #c89128 100%);
+      color: var(--maroon-deep);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(10px, 2.8vw, 11.5px);
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 0 0 3px var(--maroon-deep),
+        0 0 18px rgba(246, 213, 126, 0.7);
+      animation: pulseGold 2.2s infinite ease-in-out;
+    }
+
+    .open-clasp:active {
+      transform: scale(0.95);
+    }
+
+    .tap-hint {
+      margin-top: 8px;
+      font-size: clamp(10.5px, 2.8vw, 11.5px);
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
   </style>
 </head>
-<body class="zari-bg">
+<body>
+  <div class="stage" id="stage">
+    <div class="zari-pattern"></div>
 
-  <!-- ================= 1. HERO COVER ================= -->
-  <header class="hero" id="top">
-    <div class="hero-frame"></div>
+    <!-- ================= SILK CURTAIN & PEARL COVER ================= -->
+    <div class="cover-overlay" id="coverOverlay">
+      <div class="curtain left"></div>
+      <div class="curtain right"></div>
 
-    <div class="hero-top">
-      <div class="mantras">
-        <span>Srirasthu</span>
-        <span>Shubhamasthu</span>
-        <span>Kalyanamasthu</span>
+      <!-- Hanging 3D Pearl Toran Swags -->
+      <svg class="pearl-toran" viewBox="0 0 400 72" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="pearlGrad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#f5ebd6"/>
+            <stop offset="100%" stop-color="#c9b289"/>
+          </radialGradient>
+        </defs>
+        <path d="M0,0 Q50,55 100,0 Q150,55 200,0 Q250,55 300,0 Q350,55 400,0" fill="none" stroke="#e5b84b" stroke-width="2.5"/>
+        <path d="M0,0 Q50,38 100,0 Q150,38 200,0 Q250,38 300,0 Q350,38 400,0" fill="#4a101e" stroke="#cfa045" stroke-width="1.5"/>
+        <g fill="url(#pearlGrad)">
+          <circle cx="15" cy="14" r="3.2"/><circle cx="32" cy="23" r="3.5"/><circle cx="50" cy="27" r="4"/><circle cx="68" cy="23" r="3.5"/><circle cx="85" cy="14" r="3.2"/>
+          <circle cx="115" cy="14" r="3.2"/><circle cx="132" cy="23" r="3.5"/><circle cx="150" cy="27" r="4"/><circle cx="168" cy="23" r="3.5"/><circle cx="185" cy="14" r="3.2"/>
+          <circle cx="215" cy="14" r="3.2"/><circle cx="232" cy="23" r="3.5"/><circle cx="250" cy="27" r="4"/><circle cx="268" cy="23" r="3.5"/><circle cx="285" cy="14" r="3.2"/>
+          <circle cx="315" cy="14" r="3.2"/><circle cx="332" cy="23" r="3.5"/><circle cx="350" cy="27" r="4"/><circle cx="368" cy="23" r="3.5"/><circle cx="385" cy="14" r="3.2"/>
+          <circle cx="50" cy="36" r="2.8"/><circle cx="50" cy="44" r="3.6"/>
+          <circle cx="150" cy="36" r="2.8"/><circle cx="150" cy="44" r="3.6"/>
+          <circle cx="250" cy="36" r="2.8"/><circle cx="250" cy="44" r="3.6"/>
+          <circle cx="350" cy="36" r="2.8"/><circle cx="350" cy="44" r="3.6"/>
+        </g>
+      </svg>
+
+      <!-- Center Title & Silk Ribbon Clasp -->
+      <div class="cover-center">
+        <div class="cover-blessing" id="coverStatus">Shubhamasthu • Wedding Invitation</div>
+        <div class="cover-names">
+          Hari Priya
+          <span class="cover-amp">&amp;</span>
+          Ram Nived
+        </div>
+
+        <div class="silk-ribbon">
+          <button type="button" class="open-clasp" id="openBtn">Open Invitation</button>
+        </div>
+        <div class="tap-hint" id="coverHint">Tap to part the curtains &amp; unfold</div>
+      </div>
+    </div>
+
+    <!-- ================= INNER 5-PAGE INTERACTIVE BOOKLET ================= -->
+    <div class="booklet" id="booklet">
+      <!-- Ornate Gold Corners -->
+      <svg class="corner tl" viewBox="0 0 40 40"><path d="M2,38 L2,8 Q2,2 8,2 L38,2 M2,22 Q14,22 14,10 Q14,2 22,2" fill="none" stroke="#9e7121" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#6e1d2f"/></svg>
+      <svg class="corner tr" viewBox="0 0 40 40"><path d="M2,38 L2,8 Q2,2 8,2 L38,2 M2,22 Q14,22 14,10 Q14,2 22,2" fill="none" stroke="#9e7121" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#6e1d2f"/></svg>
+      <svg class="corner bl" viewBox="0 0 40 40"><path d="M2,38 L2,8 Q2,2 8,2 L38,2 M2,22 Q14,22 14,10 Q14,2 22,2" fill="none" stroke="#9e7121" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#6e1d2f"/></svg>
+      <svg class="corner br" viewBox="0 0 40 40"><path d="M2,38 L2,8 Q2,2 8,2 L38,2 M2,22 Q14,22 14,10 Q14,2 22,2" fill="none" stroke="#9e7121" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#6e1d2f"/></svg>
+
+      <!-- Progress Dots -->
+      <div class="page-dots" id="pageDots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
       </div>
 
-      <!-- Auspicious Ganesha Emblem -->
-      <svg class="ganesha-emblem" viewBox="0 0 64 64" fill="none">
-        <circle cx="32" cy="32" r="29" stroke="#e2b44b" stroke-width="1.5" stroke-dasharray="3 2"/>
-        <path d="M32 13 C25 13 21 18 21 24 C21 28 24 31 28 32 C25 35 24 41 28 45 C31 48 37 47 38 43 C39 40 36 39 34 40 C32 41 31 39 32 36 C33 33 38 31 40 27 C42 22 39 13 32 13 Z" fill="#fff3c9"/>
-        <path d="M25 11 L32 6 L39 11" stroke="#e2b44b" stroke-width="2" fill="none"/>
-        <circle cx="32" cy="18" r="1.6" fill="#8f142d"/>
-      </svg>
-    </div>
+      <!-- PAGE 1: BLESSINGS, COUPLE, PARENTS & COUNTDOWN -->
+      <section class="page active" data-step="0">
+        <div class="p1-top">
+          <div class="mantras">
+            <span>Srirasthu</span>
+            <span>Shubhamasthu</span>
+            <span>Kalyanamasthu</span>
+          </div>
+          <div class="invite-heading">Wedding Invitation</div>
+        </div>
 
-    <div class="hero-center">
-      <div class="hero-subtitle">Wedding Invitation</div>
-      <h1 class="hero-names">
-        Hari Priya
-        <span class="hero-amp">&amp;</span>
-        Ram Nived
-      </h1>
-      <div class="hero-date-pill">10th – 12th December 2026 • Hyderabad</div>
-    </div>
+        <p class="solicit-text">
+          We solicit your gracious presence with family &amp; friends on the auspicious occasion of the marriage of our beloved children
+        </p>
 
-    <div class="hero-bottom">
-      <a href="#couple" class="scroll-cue">
-        <span>Scroll to Explore</span>
-        <span>↓</span>
-      </a>
-    </div>
-  </header>
+        <div class="couple-section">
+          <div class="prefix">Chi. La. Sou.</div>
+          <div class="couple-name">P. Hari Priya</div>
+          <div class="parents-sub">
+            D/o Sri. Pemmaraju Venkata Varaha Kesava Srinivas<br/>
+            &amp; Smt. P. Uma Bala
+          </div>
 
-  <!-- ================= 2. COUPLE & FAMILIES ================= -->
-  <section class="families-section" id="couple">
-    <div class="section-wrap">
-      <div class="sec-kicker">Together With Their Families</div>
-      <h2 class="sec-title">The Bride &amp; The Groom</h2>
+          <div class="weds-divider">WEDS</div>
 
-      <svg class="gold-divider" viewBox="0 0 160 16" fill="none">
-        <line x1="0" y1="8" x2="62" y2="8" stroke="#e2b44b" stroke-width="1"/>
-        <polygon points="80,2 88,8 80,14 72,8" fill="#e2b44b"/>
-        <line x1="98" y1="8" x2="160" y2="8" stroke="#e2b44b" stroke-width="1"/>
-      </svg>
-
-      <p class="solicit-lead">
-        “We solicit your gracious presence with family &amp; friends on the auspicious occasion of the marriage of our beloved children.”
-      </p>
-
-      <div class="couple-grid">
-        <!-- Bride Card -->
-        <div class="family-card">
-          <div class="role-tag">The Bride</div>
-          <div class="person-title">Chi. La. Sou.</div>
-          <div class="person-name">P. Hari Priya</div>
-          <div class="parents-label">Daughter of</div>
-          <div class="parents-names">
-            Sri. Pemmaraju Venkata Varaha Kesava Srinivas<br/>
-            &amp;<br/>
-            Smt. P. Uma Bala
+          <div class="prefix">Chi.</div>
+          <div class="couple-name">U. Ram Nived</div>
+          <div class="parents-sub">
+            S/o Sri. Uppala Murali Krishna<br/>
+            &amp; Smt. Karuna Sri
           </div>
         </div>
 
-        <!-- Groom Card -->
-        <div class="family-card">
-          <div class="role-tag">The Groom</div>
-          <div class="person-title">Chi.</div>
-          <div class="person-name">U. Ram Nived</div>
-          <div class="parents-label">Son of</div>
-          <div class="parents-names">
-            Sri. Uppala Murali Krishna<br/>
-            &amp;<br/>
-            Smt. Karuna Sri
+        <div class="countdown-wrap">
+          <div class="countdown-title">Counting Down to Muhurtham • 12 Dec 2026</div>
+          <div class="countdown-boxes">
+            <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl">Days</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-lbl">Hours</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-lbl">Mins</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-lbl">Secs</div></div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================= 3. DAY-BY-DAY EVENTS WITH PHOTO BACKGROUNDS ================= -->
-  <section class="events-section" id="events">
-    <div class="sec-kicker">Auspicious Celebrations</div>
-    <h2 class="sec-title">Wedding Itinerary</h2>
+        <div class="nav-row">
+          <button type="button" class="nav-btn" onclick="goToPage(1)">
+            Day 1: Haldi →
+          </button>
+        </div>
+      </section>
 
-    <svg class="gold-divider" viewBox="0 0 160 16" fill="none">
-      <line x1="0" y1="8" x2="62" y2="8" stroke="#e2b44b" stroke-width="1"/>
-      <polygon points="80,2 88,8 80,14 72,8" fill="#e2b44b"/>
-      <line x1="98" y1="8" x2="160" y2="8" stroke="#e2b44b" stroke-width="1"/>
-    </svg>
-
-    <div class="events-stack">
-
-      <!-- DAY 1: PELLIKUTURU & HALDI (Background: haldi.jpg) -->
-      <article class="event-banner event-haldi">
-        <div class="event-content">
-          <div class="event-day-badge">Day 01 • Thursday, 10th December 2026</div>
-          <h3 class="event-name">Pellikuturu &amp; Haldi Function</h3>
-          <div class="event-time">Morning • 8:00 AM Onwards</div>
-          <div class="event-venue-label">Venue</div>
-          <p class="event-venue">
+      <!-- PAGE 2: DAY 1 - PELLIKUTURU & HALDI (Background: haldi.jpg, No Box) -->
+      <section class="page event-page bg-haldi" data-step="1">
+        <div class="event-overlay-content">
+          <span class="event-pill">10th December 2026</span>
+          <h2 class="event-title">Pellikuturu &amp; Haldi</h2>
+          <div class="event-timing">Morning • 8:00 AM Onwards</div>
+          <p class="event-location">
             Our Residence: MIG 248, Balaji Nagar,<br/>
             Kukatpally, Hyderabad
           </p>
-          <div class="event-actions">
-            <a
-              class="btn-gold"
-              href="https://www.google.com/maps/search/?api=1&query=MIG+248+Balaji+Nagar+Kukatpally+Hyderabad"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              📍 View Location
-            </a>
-            <button
-              type="button"
-              class="btn-outline"
-              onclick="downloadICS('Pellikuturu & Haldi - Hari Priya & Ram Nived', '20261210T080000', '20261210T120000', 'MIG 248, Balaji Nagar, Kukatpally, Hyderabad')"
-            >
-              📅 Save Date
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <!-- DAY 2: MEHANDI & CARNIVAL (Background: Mehandi.jpg) -->
-      <article class="event-banner event-mehandi">
-        <div class="event-content">
-          <div class="event-day-badge">Day 02 • Friday, 11th December 2026</div>
-          <h3 class="event-name">Mehandi &amp; Carnival</h3>
-          <div class="event-time">Evening • 4:00 PM Onwards</div>
-          <div class="event-venue-label">Venue</div>
-          <p class="event-venue">
-            Mehdi Manzil, Road No. 12,<br/>
-            Income Tax Colony, Banjara Hills, Hyderabad
-          </p>
-          <div class="event-actions">
-            <a
-              class="btn-gold"
-              href="https://maps.app.goo.gl/grWHUECqZRxVvGzd6"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              📍 View Location
-            </a>
-            <button
-              type="button"
-              class="btn-outline"
-              onclick="downloadICS('Mehandi & Carnival - Hari Priya & Ram Nived', '20261211T160000', '20261211T220000', 'Mehdi Manzil, Road No. 12, Income Tax Colony, Banjara Hills, Hyderabad')"
-            >
-              📅 Save Date
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <!-- DAY 3: PELLI MUHURTHAM (Background: Muhurtham.jpg) -->
-      <article class="event-banner event-muhurtham">
-        <div class="event-content">
-          <div class="event-day-badge">Day 03 • Saturday, 12th December 2026</div>
-          <h3 class="event-name">Pelli Muhurtham</h3>
-          <div class="event-time">Night • 8:28 PM (Sumuhurtham)</div>
-          <div class="event-venue-label">Venue</div>
-          <p class="event-venue">
-            Mehdi Manzil, Road No. 12,<br/>
-            Income Tax Colony, Banjara Hills, Hyderabad
-          </p>
-          <div class="event-actions">
-            <a
-              class="btn-gold"
-              href="https://maps.app.goo.gl/grWHUECqZRxVvGzd6"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              📍 View Location
-            </a>
-            <button
-              type="button"
-              class="btn-outline"
-              onclick="downloadICS('Pelli Muhurtham - Hari Priya & Ram Nived', '20261212T193000', '20261212T233000', 'Mehdi Manzil, Road No. 12, Income Tax Colony, Banjara Hills, Hyderabad')"
-            >
-              📅 Save Date
-            </button>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ================= 4. LIVE COUNTDOWN ================= -->
-  <section class="countdown-section" id="countdown">
-    <div class="section-wrap">
-      <div class="sec-kicker">The Auspicious Moment</div>
-      <h2 class="sec-title">Counting Down to Muhurtham</h2>
-
-      <div class="cd-grid">
-        <div class="cd-card">
-          <div class="cd-val" id="cd-days">--</div>
-          <div class="cd-unit">Days</div>
-        </div>
-        <div class="cd-card">
-          <div class="cd-val" id="cd-hours">--</div>
-          <div class="cd-unit">Hours</div>
-        </div>
-        <div class="cd-card">
-          <div class="cd-val" id="cd-mins">--</div>
-          <div class="cd-unit">Minutes</div>
-        </div>
-        <div class="cd-card">
-          <div class="cd-val" id="cd-secs">--</div>
-          <div class="cd-unit">Seconds</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 5. CONTACT & BLESSINGS FOOTER ================= -->
-  <footer class="footer-section" id="contact">
-    <div class="sec-kicker">Warm Regards</div>
-    <h2 class="sec-title">We Await Your Blessings</h2>
-
-    <p class="blessing-note">
-      “Your presence and blessings will add joy and warmth to our family celebrations.”
-    </p>
-
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="role-tag">For Details &amp; Assistance</div>
-        <div class="contact-num">+91 89859 71014</div>
-        <div class="contact-btns">
-          <a class="btn-outline" href="tel:+918985971014">📞 Call</a>
           <a
-            class="btn-gold"
-            href="https://wa.me/918985971014?text=Hearty%20Congratulations%20on%20Hari%20Priya%20%26%20Ram%20Nived%27s%20Wedding!"
+            class="map-pill-btn"
+            href="https://www.google.com/maps/search/?api=1&query=MIG+248+Balaji+Nagar+Kukatpally+Hyderabad"
             target="_blank"
             rel="noopener noreferrer"
           >
-            💬 WhatsApp
+            📍 Google Maps Location
           </a>
-        </div>
-      </div>
 
-      <div class="contact-card">
-        <div class="role-tag">For Details &amp; Assistance</div>
-        <div class="contact-num">+91 94413 75149</div>
-        <div class="contact-btns">
-          <a class="btn-outline" href="tel:+919441375149">📞 Call</a>
+          <div class="nav-row">
+            <button type="button" class="nav-btn ghost" onclick="goToPage(0)">← Back</button>
+            <button type="button" class="nav-btn" onclick="goToPage(2)">Day 2: Mehandi →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: DAY 2 - MEHANDI & CARNIVAL (Background: Mehandi.jpg, No Box) -->
+      <section class="page event-page bg-mehandi" data-step="2">
+        <div class="event-overlay-content">
+          <span class="event-pill">11th December 2026</span>
+          <h2 class="event-title">Mehandi &amp; Carnival</h2>
+          <div class="event-timing">Evening • 4:00 PM Onwards</div>
+          <p class="event-location">
+            Mehdi Manzil, Road No. 12,<br/>
+            Income Tax Colony, Banjara Hills, Hyderabad
+          </p>
           <a
-            class="btn-gold"
-            href="https://wa.me/919441375149?text=Hearty%20Congratulations%20on%20Hari%20Priya%20%26%20Ram%20Nived%27s%20Wedding!"
+            class="map-pill-btn"
+            href="https://maps.app.goo.gl/grWHUECqZRxVvGzd6"
             target="_blank"
             rel="noopener noreferrer"
           >
-            💬 WhatsApp
+            📍 Google Maps Location
           </a>
+
+          <div class="nav-row">
+            <button type="button" class="nav-btn ghost" onclick="goToPage(1)">← Haldi</button>
+            <button type="button" class="nav-btn" onclick="goToPage(3)">Day 3: Muhurtham →</button>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <div class="compliments-line">
-      With Best Compliments from Near &amp; Dear • Pemmaraju &amp; Uppala Families
-    </div>
-  </footer>
+      <!-- PAGE 4: DAY 3 - PELLI MUHURTHAM (Background: Muhurtham.jpg, No Box) -->
+      <section class="page event-page bg-muhurtham" data-step="3">
+        <div class="event-overlay-content">
+          <span class="event-pill">12th December 2026</span>
+          <h2 class="event-title">Pelli Muhurtham</h2>
+          <div class="event-timing">Night • 8:28 PM (Sumuhurtham)</div>
+          <p class="event-location">
+            Mehdi Manzil, Road No. 12,<br/>
+            Income Tax Colony, Banjara Hills, Hyderabad
+          </p>
+          <a
+            class="map-pill-btn"
+            href="https://maps.app.goo.gl/grWHUECqZRxVvGzd6"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 Google Maps Location
+          </a>
 
-  <!-- ================= FLOATING QUICK-NAV BAR ================= -->
-  <nav class="bottom-nav" aria-label="Quick Navigation">
-    <a href="#top">Home</a>
-    <a href="#couple">Couple</a>
-    <a href="#events">Events</a>
-    <a href="#contact">Contact</a>
-  </nav>
+          <div class="nav-row">
+            <button type="button" class="nav-btn ghost" onclick="goToPage(2)">← Mehandi</button>
+            <button type="button" class="nav-btn" onclick="goToPage(4)">Contact &amp; RSVP →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: BLESSINGS, CONTACT & CLOSE INVITATION -->
+      <section class="page" data-step="4">
+        <div class="p5-wrap">
+          <div class="p5-title">We Await Your Blessings</div>
+
+          <p class="p5-quote">
+            “Your gracious presence and blessings are warmly awaited to make this occasion truly memorable.”
+          </p>
+
+          <div class="contact-stack">
+            <div class="contact-item">
+              <span class="contact-phone">8985971014</span>
+              <div class="contact-links">
+                <a class="mini-action mini-call" href="tel:+918985971014">Call</a>
+                <a
+                  class="mini-action mini-wa"
+                  href="https://wa.me/918985971014?text=Hearty%20Congratulations%20on%20Hari%20Priya%20%26%20Ram%20Nived%27s%20Wedding!"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-phone">9441375149</span>
+              <div class="contact-links">
+                <a class="mini-action mini-call" href="tel:+919441375149">Call</a>
+                <a
+                  class="mini-action mini-wa"
+                  href="https://wa.me/919441375149?text=Hearty%20Congratulations%20on%20Hari%20Priya%20%26%20Ram%20Nived%27s%20Wedding!"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="compliments-footer">
+            With Best Compliments from Near &amp; Dear<br/>
+            <strong>Pemmaraju &amp; Uppala Families</strong>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="nav-btn ghost" onclick="goToPage(3)">← Back</button>
+          <button type="button" class="nav-btn" id="closeInviteBtn">Close Invitation ✦</button>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <script>
-    // Live Countdown to Dec 12, 2026 20:28:00 IST (+05:30)
     (function () {
+      var stage = document.getElementById('stage');
+      var openBtn = document.getElementById('openBtn');
+      var coverOverlay = document.getElementById('coverOverlay');
+      var coverStatus = document.getElementById('coverStatus');
+      var coverHint = document.getElementById('coverHint');
+      var booklet = document.getElementById('booklet');
+      var closeInviteBtn = document.getElementById('closeInviteBtn');
+      var pages = document.querySelectorAll('.page');
+      var dots = document.querySelectorAll('.dot');
+      var currentPage = 0;
+
+      window.goToPage = function (index) {
+        if (index < 0 || index >= pages.length) return;
+        currentPage = index;
+
+        pages.forEach(function (page, idx) {
+          page.classList.remove('active', 'prev');
+          if (idx === currentPage) {
+            page.classList.add('active');
+          } else if (idx < currentPage) {
+            page.classList.add('prev');
+          }
+        });
+
+        dots.forEach(function (dot, idx) {
+          dot.classList.toggle('active', idx === currentPage);
+        });
+      };
+
+      function openEnvelope() {
+        stage.classList.add('opened');
+      }
+
+      function closeEnvelope() {
+        stage.classList.remove('opened');
+        coverStatus.textContent = 'With Warm Regards • Save the Date';
+        openBtn.textContent = 'Reopen Invitation';
+        coverHint.textContent = 'Thank you • Tap anytime to view again';
+
+        setTimeout(function () {
+          goToPage(0);
+        }, 900);
+      }
+
+      if (openBtn) {
+        openBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openEnvelope();
+        });
+      }
+
+      if (coverOverlay) {
+        coverOverlay.addEventListener('click', openEnvelope);
+      }
+
+      if (closeInviteBtn) {
+        closeInviteBtn.addEventListener('click', closeEnvelope);
+      }
+
+      // Touch swipe support (left/right or up/down)
+      var startX = 0;
+      var startY = 0;
+      booklet.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length > 0) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      booklet.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || e.changedTouches.length === 0) return;
+        var dx = startX - e.changedTouches[0].clientX;
+        var dy = startY - e.changedTouches[0].clientY;
+        var delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+
+        if (delta > 45) {
+          if (currentPage < pages.length - 1) {
+            goToPage(currentPage + 1);
+          } else {
+            closeEnvelope();
+          }
+        } else if (delta < -45) {
+          if (currentPage > 0) {
+            goToPage(currentPage - 1);
+          }
+        }
+      }, { passive: true });
+
+      // Live Countdown to Dec 12, 2026 20:28:00 IST (+05:30)
       var weddingTime = new Date('2026-12-12T20:28:00+05:30').getTime();
 
       function updateCountdown() {
@@ -923,31 +1074,6 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
     })();
-
-    // Generate & Download .ics Calendar Invite
-    function downloadICS(title, startLocal, endLocal, location) {
-      var icsContent = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Hari Priya & Ram Nived Wedding//EN',
-        'BEGIN:VEVENT',
-        'DTSTART;TZID=Asia/Kolkata:' + startLocal,
-        'DTEND;TZID=Asia/Kolkata:' + endLocal,
-        'SUMMARY:' + title,
-        'LOCATION:' + location,
-        'DESCRIPTION:Wedding Celebrations of P. Hari Priya & U. Ram Nived',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      var blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      var link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = title.replace(/[^a-z0-9]/gi, '_') + '.ics';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
   </script>
 </body>
 </html>
