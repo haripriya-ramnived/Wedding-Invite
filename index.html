@@ -29,7 +29,7 @@
       --gold: #cfa045;
       --gold-deep: #966819;
       --ink: #38141c;
-      --ink-muted: #6b434b;
+      --ink-muted: #5c333c;
     }
 
     * {
@@ -338,7 +338,7 @@
     .page {
       position: absolute;
       inset: 0;
-      padding: 12px 14px 10px;
+      padding: 10px 14px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -409,7 +409,7 @@
 
     /* ================= PAGE 1: COUPLE, FAMILIES & COUNTDOWN ================= */
     .p1-top {
-      margin-top: 16px;
+      margin-top: 15px;
       width: 100%;
     }
 
@@ -422,7 +422,7 @@
       font-weight: 700;
       letter-spacing: 0.6px;
       color: var(--maroon);
-      line-height: 2;
+      line-height: 1.85;
       padding: 0 6px;
     }
 
@@ -433,45 +433,46 @@
       letter-spacing: 2px;
       color: var(--maroon);
       text-transform: uppercase;
-      line-height: 2;
+      line-height: 1.85;
     }
 
     .solicit-text {
-      font-size: clamp(10.5px, 2.7vw, 12px);
-      line-height: 2;
-      color: var(--ink-muted);
+      font-size: clamp(13px, 3.4vw, 15px);
+      line-height: 1.75;
+      color: var(--ink);
       font-style: italic;
-      max-width: 96%;
+      font-weight: 600;
+      max-width: 97%;
     }
 
     .couple-section {
       width: 100%;
-      background: rgba(255, 255, 255, 0.58);
-      border: 1px solid rgba(207, 160, 69, 0.45);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(207, 160, 69, 0.5);
       border-radius: 12px;
-      padding: 6px 8px;
+      padding: 5px 8px;
     }
 
     .prefix {
-      font-size: clamp(9px, 2.4vw, 10.5px);
+      font-size: clamp(9.5px, 2.5vw, 11px);
       font-weight: 700;
       color: var(--gold-deep);
-      line-height: 2;
+      line-height: 1.8;
       letter-spacing: 0.5px;
     }
 
     .couple-name {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(25px, 7vw, 33px);
-      line-height: 1.45;
+      line-height: 1.35;
       color: var(--maroon-deep);
     }
 
     .parents-sub {
-      font-size: clamp(9.5px, 2.5vw, 11px);
-      line-height: 2;
+      font-size: clamp(11.5px, 3vw, 13px);
+      line-height: 1.85;
       color: var(--ink);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .weds-divider {
@@ -483,7 +484,7 @@
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 2px;
-      line-height: 2;
+      line-height: 1.8;
       color: var(--gold-deep);
     }
 
@@ -505,7 +506,7 @@
       font-weight: 600;
       letter-spacing: 1.3px;
       text-transform: uppercase;
-      line-height: 2;
+      line-height: 1.85;
       color: var(--gold-deep);
     }
 
@@ -529,7 +530,7 @@
       font-family: 'Cinzel Decorative', serif;
       font-size: clamp(11.5px, 3vw, 14px);
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .cd-lbl {
@@ -537,13 +538,13 @@
       font-size: 7.5px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      line-height: 1.6;
+      line-height: 1.5;
       opacity: 0.9;
     }
 
-    /* ================= PHOTO EVENT PAGES (2, 3, 4) ================= */
+    /* ================= PHOTO EVENT PAGES ================= */
     .event-page {
-      padding: 0 16px 10px;
+      padding: 0 14px 10px;
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
@@ -559,29 +560,29 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 3;
-      width: 74%;
+      width: 78%;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
 
-    .bg-haldi .event-arch-matter { top: 20.5%; }
-    .bg-mehandi .event-arch-matter { top: 30%; }
-    .bg-muhurtham .event-arch-matter { top: 21.5%; }
+    .bg-haldi .event-arch-matter { top: 19.5%; }
+    .bg-mehandi .event-arch-matter { top: 23.5%; }
+    .bg-muhurtham .event-arch-matter { top: 20.5%; }
 
     .event-pill {
       display: inline-block;
-      padding: 1px 12px;
+      padding: 1px 13px;
       border-radius: 999px;
       background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
       border: 1px solid var(--gold);
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(7.5px, 2vw, 8.8px);
+      font-size: clamp(9.5px, 2.5vw, 11px);
       font-weight: 600;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      line-height: 2;
+      line-height: 1.9;
       color: var(--gold-light);
       margin-bottom: 2px;
       box-shadow: 0 2px 8px rgba(70, 14, 27, 0.22);
@@ -589,27 +590,27 @@
 
     .event-title {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(14.5px, 4vw, 19px);
+      font-size: clamp(17px, 4.7vw, 22px);
       font-weight: 900;
       color: var(--maroon-deep);
-      line-height: 2;
+      line-height: 1.85;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .event-timing {
-      font-size: clamp(12px, 3.2vw, 14px);
+      font-size: clamp(14.5px, 3.8vw, 17px);
       font-weight: 700;
       color: var(--gold-deep);
-      line-height: 2;
+      line-height: 1.85;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .event-location {
-      font-size: clamp(10.5px, 2.75vw, 12px);
+      font-size: clamp(13px, 3.4vw, 14.8px);
       font-weight: 700;
       color: var(--ink);
-      line-height: 2;
-      margin-bottom: 4px;
+      line-height: 1.85;
+      margin-bottom: 5px;
       text-shadow: 0 1px 2px rgba(255, 252, 245, 0.98);
     }
 
@@ -617,16 +618,16 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 13px;
+      padding: 2px 14px;
       border-radius: 999px;
       background: linear-gradient(180deg, #fff5d1 0%, #e0b24c 100%);
       color: var(--maroon-deep);
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(7.5px, 2vw, 8.8px);
+      font-size: clamp(9px, 2.4vw, 10.5px);
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      line-height: 2;
+      line-height: 1.95;
       text-decoration: none;
       border: 1px solid var(--gold-deep);
       box-shadow: 0 3px 10px rgba(70, 14, 27, 0.22);
@@ -634,7 +635,7 @@
 
     /* ================= PAGE 5: "WHERE WE CELEBRATE" INTERACTIVE GOOGLE MAP ================= */
     .venue-page {
-      padding-top: 24px;
+      padding-top: 22px;
     }
 
     .venue-header-block {
@@ -667,15 +668,15 @@
     }
 
     .v-tab {
-      padding: 2px 11px;
+      padding: 2px 12px;
       border-radius: 999px;
       border: 1px solid var(--gold);
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--maroon-deep);
       font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 0.6px;
+      font-size: clamp(10.5px, 2.8vw, 11.5px);
+      font-weight: 700;
+      letter-spacing: 0.5px;
       line-height: 1.9;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -687,20 +688,19 @@
     }
 
     .venue-address-line {
-      font-size: clamp(11px, 2.9vw, 12.8px);
+      font-size: clamp(13.5px, 3.5vw, 15.5px);
       font-style: italic;
-      font-weight: 600;
-      color: var(--ink-muted);
-      line-height: 1.6;
-      max-width: 94%;
-      margin: 0 auto;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.65;
+      max-width: 96%;
+      margin: 2px auto 0;
     }
 
-    /* Embedded Google Map Frame */
     .map-embed-card {
       width: 100%;
       flex: 1;
-      max-height: clamp(190px, 34vh, 250px);
+      max-height: clamp(180px, 32vh, 240px);
       margin: 6px 0;
       border-radius: 14px;
       overflow: hidden;
@@ -717,7 +717,6 @@
       display: block;
     }
 
-    /* Gold "GET DIRECTIONS" Pill Button */
     .get-directions-btn {
       display: inline-flex;
       align-items: center;
@@ -831,10 +830,11 @@
     }
 
     .compliments-footer {
-      font-size: clamp(11px, 2.8vw, 12.5px);
+      font-size: clamp(13.5px, 3.5vw, 15.5px);
       font-style: italic;
-      line-height: 2;
-      color: var(--ink-muted);
+      font-weight: 600;
+      line-height: 1.95;
+      color: var(--ink);
     }
 
     /* ================= SHARED PAGE NAVIGATION BAR ================= */
@@ -1097,11 +1097,11 @@
         </div>
       </section>
 
-      <!-- PAGE 2: DAY 1 - PELLIKUTURU -->
+      <!-- PAGE 2: DAY 1 - PELLIKUTURU & HALDI -->
       <section class="page event-page bg-haldi" data-step="1">
         <div class="event-arch-matter">
           <span class="event-pill">10th December 2026</span>
-          <h2 class="event-title">Pellikuturu </h2>
+          <h2 class="event-title">Pellikuturu &amp; Haldi</h2>
           <div class="event-timing">Morning • 8:00 AM Onwards</div>
           <p class="event-location">
             Our Residence: MIG 248, Balaji Nagar,<br/>
@@ -1123,11 +1123,11 @@
         </div>
       </section>
 
-      <!-- PAGE 3: DAY 2 - MEHANDI -->
+      <!-- PAGE 3: DAY 2 - MEHANDI & CARNIVAL -->
       <section class="page event-page bg-mehandi" data-step="2">
         <div class="event-arch-matter">
           <span class="event-pill">11th December 2026</span>
-          <h2 class="event-title">Mehandi</h2>
+          <h2 class="event-title">Mehandi &amp; Carnival</h2>
           <div class="event-timing">Evening • 4:00 PM Onwards</div>
           <p class="event-location">
             Mehdi Manzil, Road No. 12,<br/>
@@ -1149,11 +1149,11 @@
         </div>
       </section>
 
-      <!-- PAGE 4: DAY 3 - SUMUHURTHAM -->
+      <!-- PAGE 4: DAY 3 - PELLI MUHURTHAM -->
       <section class="page event-page bg-muhurtham" data-step="3">
         <div class="event-arch-matter">
           <span class="event-pill">12th December 2026</span>
-          <h2 class="event-title">Sumuhurtham</h2>
+          <h2 class="event-title">Pelli Muhurtham</h2>
           <div class="event-timing">Night • 8:28 PM (Sumuhurtham)</div>
           <p class="event-location">
             Mehdi Manzil, Road No. 12,<br/>
@@ -1208,7 +1208,7 @@
           ></iframe>
         </div>
 
-        <!-- Gold GET DIRECTIONS Pill Button (Defaults to Kukatpally) -->
+        <!-- Gold GET DIRECTIONS Pill Button (Defaults to Kukatpally Pin) -->
         <a
           class="get-directions-btn"
           id="venueDirectionsLink"
