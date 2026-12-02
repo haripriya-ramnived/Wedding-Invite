@@ -67,6 +67,41 @@
         0 0 0 1.5px rgba(207, 160, 69, 0.55);
     }
 
+    /* ================= FLOATING MUSIC CONTROL BUTTON ================= */
+    .music-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(252, 248, 240, 0.92);
+      color: var(--maroon-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(70, 14, 27, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:active {
+      transform: scale(0.92);
+    }
+
+    .music-btn.playing {
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: var(--gold-light);
+      animation: musicPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(207, 160, 69, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(207, 160, 69, 0); }
+    }
+
     /* ================= ROYAL MAROON & GOLD FLORAL ENVELOPE COVER ================= */
     .cover-overlay {
       position: absolute;
@@ -84,7 +119,6 @@
       transition: opacity 0.75s ease 0.55s, visibility 0.75s ease 0.55s;
     }
 
-    /* Subtle Zari Dot Pattern on Cover */
     .cover-overlay::before {
       content: '';
       position: absolute;
@@ -97,7 +131,6 @@
       background-size: 28px 28px;
     }
 
-    /* Fine Gold Frame Border on Cover */
     .cover-overlay::after {
       content: '';
       position: absolute;
@@ -113,7 +146,6 @@
       pointer-events: none;
     }
 
-    /* Floating Marigold & Lotus Blossoms */
     .petal-field {
       position: absolute;
       inset: 0;
@@ -138,7 +170,6 @@
       50% { transform: translateY(-6px) rotate(8deg); }
     }
 
-    /* 3D Royal Maroon & Gold Botanical Envelope */
     .envelope-box {
       position: relative;
       width: min(74%, 260px);
@@ -159,7 +190,6 @@
       transform: translateY(-3px) scale(1.015);
     }
 
-    /* Side Pocket Fold Lines */
     .env-pocket {
       position: absolute;
       inset: 0;
@@ -177,7 +207,6 @@
         linear-gradient(248deg, rgba(24, 4, 9, 0.28) 0%, rgba(24, 4, 9, 0) 48%);
     }
 
-    /* Top Envelope Flap (Opens Upward in 3D on Click) */
     .env-flap {
       position: absolute;
       top: 0;
@@ -208,7 +237,6 @@
       pointer-events: none;
     }
 
-    /* Ivory & Gold Wax Seal Stamped H & R */
     .wax-seal {
       position: absolute;
       top: 52%;
@@ -259,7 +287,6 @@
       50% { transform: translate(-50%, -50%) scale(1.045); }
     }
 
-    /* "You're Invited" Calligraphy & Hint Below Envelope */
     .cover-caption {
       position: relative;
       z-index: 3;
@@ -286,7 +313,7 @@
       letter-spacing: 0.3px;
     }
 
-    /* ================= INNER 5-PAGE INTERACTIVE BOOKLET ================= */
+    /* ================= INNER 6-PAGE INTERACTIVE BOOKLET ================= */
     .booklet {
       position: absolute;
       inset: 9px;
@@ -308,7 +335,6 @@
       transform: scale(1);
     }
 
-    /* Individual Pages (No Scrolling - Slide Transitions) */
     .page {
       position: absolute;
       inset: 0;
@@ -340,7 +366,6 @@
       z-index: 2;
     }
 
-    /* Corner Temple Filigree */
     .corner {
       position: absolute;
       width: 24px;
@@ -354,14 +379,13 @@
     .corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
     .corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
 
-    /* Page Dots Indicator */
     .page-dots {
       position: absolute;
       top: 8px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 5px;
+      gap: 4px;
       z-index: 12;
       background: rgba(252, 248, 240, 0.88);
       padding: 4px 10px;
@@ -370,20 +394,20 @@
     }
 
     .dot {
-      width: 6px;
-      height: 6px;
+      width: 5.5px;
+      height: 5.5px;
       border-radius: 50%;
       background: rgba(110, 29, 47, 0.25);
       transition: all 0.3s ease;
     }
 
     .dot.active {
-      width: 16px;
+      width: 14px;
       border-radius: 999px;
       background: var(--maroon);
     }
 
-    /* ================= PAGE 1: COUPLE, FAMILIES & COUNTDOWN (LINE-HEIGHT: 2) ================= */
+    /* ================= PAGE 1: COUPLE, FAMILIES & COUNTDOWN ================= */
     .p1-top {
       margin-top: 16px;
       width: 100%;
@@ -471,7 +495,6 @@
       background: rgba(158, 113, 33, 0.45);
     }
 
-    /* Live Countdown */
     .countdown-wrap {
       width: 100%;
     }
@@ -518,7 +541,7 @@
       opacity: 0.9;
     }
 
-    /* ================= PHOTO EVENT PAGES (LINE-HEIGHT: 2 & ARCH ALIGNED) ================= */
+    /* ================= PHOTO EVENT PAGES (2, 3, 4) ================= */
     .event-page {
       padding: 0 16px 10px;
       background-size: 100% 100%;
@@ -543,7 +566,6 @@
       text-align: center;
     }
 
-    /* Adjusted slightly upward so line-height: 2 fits cleanly inside each arch */
     .bg-haldi .event-arch-matter { top: 20.5%; }
     .bg-mehandi .event-arch-matter { top: 30%; }
     .bg-muhurtham .event-arch-matter { top: 21.5%; }
@@ -610,7 +632,120 @@
       box-shadow: 0 3px 10px rgba(70, 14, 27, 0.22);
     }
 
-    /* ================= PAGE 5: BLESSINGS, CONTACT & CLOSING (LINE-HEIGHT: 2) ================= */
+    /* ================= PAGE 5: "WHERE WE CELEBRATE" INTERACTIVE GOOGLE MAP ================= */
+    .venue-page {
+      padding-top: 24px;
+    }
+
+    .venue-header-block {
+      width: 100%;
+    }
+
+    .venue-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      line-height: 1.6;
+    }
+
+    .venue-script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(32px, 8.8vw, 42px);
+      font-weight: 400;
+      color: var(--maroon);
+      line-height: 1.25;
+    }
+
+    .venue-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 4px 0;
+    }
+
+    .v-tab {
+      padding: 2px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--maroon-deep);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      line-height: 1.9;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .v-tab.active {
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: var(--gold-light);
+    }
+
+    .venue-address-line {
+      font-size: clamp(11px, 2.9vw, 12.8px);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      max-width: 94%;
+      margin: 0 auto;
+    }
+
+    /* Embedded Google Map Frame */
+    .map-embed-card {
+      width: 100%;
+      flex: 1;
+      max-height: clamp(190px, 34vh, 250px);
+      margin: 6px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      background: #efe6d5;
+      box-shadow: 0 10px 26px rgba(70, 14, 27, 0.18);
+      position: relative;
+    }
+
+    .map-embed-card iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Gold "GET DIRECTIONS" Pill Button */
+    .get-directions-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #dfc073 0%, #c69c46 100%);
+      color: #fffdf8;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(9px, 2.4vw, 10.5px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 2;
+      text-decoration: none;
+      border: 1px solid #fff3c4;
+      box-shadow: 0 6px 16px rgba(150, 104, 25, 0.35);
+      margin-bottom: 4px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .get-directions-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    /* ================= PAGE 6: BLESSINGS, CONTACT & CLOSING ================= */
     .p5-wrap {
       margin-top: 18px;
       width: 100%;
@@ -747,16 +882,30 @@
 <body>
   <div class="stage" id="stage">
 
+    <!-- Background Wedding Audio -->
+    <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+    <!-- Floating Mute / Unmute Button -->
+    <button type="button" class="music-btn" id="musicToggle" aria-label="Toggle Background Music" title="Play / Pause Music">
+      <svg id="iconMuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="iconPlaying" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+
     <!-- ================= ROYAL MAROON & GOLD FLORAL WAX-SEAL ENVELOPE COVER ================= -->
     <div class="cover-overlay" id="coverOverlay" role="button" tabindex="0" aria-label="Tap the envelope to open your invitation">
-      <!-- Floating Marigold & Lotus Blossoms -->
       <div class="petal-field">
-        <!-- Small Gold-Green Mango Leaf Top Right -->
         <svg class="petal p1" width="16" height="16" viewBox="0 0 24 24">
           <path d="M12 20 C12 12 6 8 3 8 C4 14 9 16 12 20 Z" fill="#966819"/>
           <path d="M12 20 C12 11 18 6 21 6 C20 13 15 15 12 20 Z" fill="#cfa045"/>
         </svg>
-        <!-- Marigold Blossom Right of Envelope -->
         <svg class="petal p2" width="22" height="22" viewBox="0 0 32 32">
           <g transform="translate(16,16)">
             <circle cx="0" cy="-7" r="5.5" fill="#e89a25"/>
@@ -767,7 +916,6 @@
             <circle cx="0" cy="0" r="3" fill="#6e1d2f"/>
           </g>
         </svg>
-        <!-- Small Crimson-Rose Blossom Left -->
         <svg class="petal p3" width="16" height="16" viewBox="0 0 32 32">
           <g transform="translate(16,16)">
             <circle cx="0" cy="-6" r="5" fill="#b83b56"/>
@@ -777,7 +925,6 @@
             <circle cx="0" cy="0" r="2.8" fill="#ffe17d"/>
           </g>
         </svg>
-        <!-- Floating Antique Gold Leaves Below Envelope -->
         <svg class="petal p4" width="16" height="16" viewBox="0 0 24 24">
           <path d="M4 16 Q10 6 20 8 Q14 18 4 16 Z" fill="#b38228"/>
         </svg>
@@ -785,7 +932,6 @@
           <path d="M4 18 Q12 5 24 7 Q17 20 4 18 Z" fill="#b38228"/>
           <path d="M8 22 Q15 14 25 16 Q19 24 8 22 Z" fill="#cfa045"/>
         </svg>
-        <!-- Marigold Blossom Next to "You're Invited" -->
         <svg class="petal p6" width="20" height="20" viewBox="0 0 32 32">
           <g transform="translate(16,16)">
             <circle cx="0" cy="-7" r="5.5" fill="#e89a25"/>
@@ -800,14 +946,11 @@
 
       <!-- 3D Royal Maroon & Gold Floral Envelope -->
       <div class="envelope-box" id="envelopeBox">
-        <!-- Lower Pocket with Gold Zari Botanical Vine Art -->
         <div class="env-pocket">
           <svg class="env-floral-svg" viewBox="0 0 260 280" preserveAspectRatio="none">
-            <!-- Diagonal Envelope Fold Creases -->
             <line x1="0" y1="280" x2="108" y2="148" stroke="rgba(255,246,214,0.22)" stroke-width="1"/>
             <line x1="260" y1="280" x2="152" y2="148" stroke="rgba(255,246,214,0.22)" stroke-width="1"/>
 
-            <!-- Lower Gold Botanical Floral Flourish Radiating from Seal -->
             <g fill="none" stroke="#f7dfa0" stroke-linecap="round" opacity="0.92">
               <path d="M130 148 C110 185, 65 205, 28 192" stroke-width="1.8"/>
               <path d="M130 148 C150 188, 195 205, 232 190" stroke-width="1.8"/>
@@ -815,27 +958,22 @@
               <path d="M130 148 C138 195, 165 235, 198 256" stroke-width="1.6"/>
               <path d="M130 148 L130 252" stroke-width="1.5"/>
             </g>
-            <!-- Gold & Ivory Flowers on Lower Pocket -->
             <g fill="#fff4d2" opacity="0.95">
-              <!-- Left Blooms -->
               <circle cx="52" cy="195" r="9"/><circle cx="44" cy="189" r="6"/><circle cx="60" cy="189" r="6"/><circle cx="46" cy="202" r="6"/><circle cx="58" cy="202" r="6"/>
               <circle cx="52" cy="195" r="3" fill="#6e1d2f"/>
 
               <circle cx="88" cy="236" r="10"/><circle cx="79" cy="230" r="6.5"/><circle cx="97" cy="230" r="6.5"/><circle cx="81" cy="243" r="6.5"/><circle cx="95" cy="243" r="6.5"/>
               <circle cx="88" cy="236" r="3.2" fill="#6e1d2f"/>
 
-              <!-- Right Blooms -->
               <circle cx="208" cy="195" r="9"/><circle cx="200" cy="189" r="6"/><circle cx="216" cy="189" r="6"/><circle cx="202" cy="202" r="6"/><circle cx="214" cy="202" r="6"/>
               <circle cx="208" cy="195" r="3" fill="#6e1d2f"/>
 
               <circle cx="172" cy="236" r="10"/><circle cx="163" cy="230" r="6.5"/><circle cx="181" cy="230" r="6.5"/><circle cx="165" cy="243" r="6.5"/><circle cx="179" cy="243" r="6.5"/>
               <circle cx="172" cy="236" r="3.2" fill="#6e1d2f"/>
 
-              <!-- Center Lower Blossom -->
               <circle cx="130" cy="222" r="8"/><circle cx="123" cy="217" r="5.5"/><circle cx="137" cy="217" r="5.5"/><circle cx="124" cy="228" r="5.5"/><circle cx="136" cy="228" r="5.5"/>
               <circle cx="130" cy="222" r="2.8" fill="#6e1d2f"/>
 
-              <!-- Decorative Gold Leaves -->
               <ellipse cx="75" cy="182" rx="7" ry="3.2" fill="#e5b84b" transform="rotate(-28 75 182)"/>
               <ellipse cx="185" cy="182" rx="7" ry="3.2" fill="#e5b84b" transform="rotate(28 185 182)"/>
               <ellipse cx="108" cy="208" rx="7.5" ry="3.2" fill="#e5b84b" transform="rotate(-50 108 208)"/>
@@ -846,7 +984,6 @@
           </svg>
         </div>
 
-        <!-- Top Envelope Flap with Gold Zari Botanical Vine Art -->
         <div class="env-flap">
           <svg class="env-floral-svg" viewBox="0 0 260 152" preserveAspectRatio="none">
             <g fill="none" stroke="#f7dfa0" stroke-linecap="round" opacity="0.94">
@@ -857,26 +994,21 @@
               <path d="M130 144 L130 18" stroke-width="1.5"/>
             </g>
             <g fill="#fff4d2" opacity="0.96">
-              <!-- Upper Left Flower -->
               <circle cx="48" cy="46" r="10"/><circle cx="39" cy="40" r="6.5"/><circle cx="57" cy="40" r="6.5"/><circle cx="41" cy="53" r="6.5"/><circle cx="55" cy="53" r="6.5"/>
               <circle cx="48" cy="46" r="3.2" fill="#6e1d2f"/>
 
-              <!-- Upper Right Flower -->
               <circle cx="212" cy="46" r="10"/><circle cx="203" cy="40" r="6.5"/><circle cx="221" cy="40" r="6.5"/><circle cx="205" cy="53" r="6.5"/><circle cx="219" cy="53" r="6.5"/>
               <circle cx="212" cy="46" r="3.2" fill="#6e1d2f"/>
 
-              <!-- Mid-Flap Blossoms -->
               <circle cx="92" cy="68" r="8.5"/><circle cx="84" cy="63" r="5.5"/><circle cx="100" cy="63" r="5.5"/><circle cx="85" cy="74" r="5.5"/><circle cx="99" cy="74" r="5.5"/>
               <circle cx="92" cy="68" r="2.8" fill="#6e1d2f"/>
 
               <circle cx="168" cy="68" r="8.5"/><circle cx="160" cy="63" r="5.5"/><circle cx="176" cy="63" r="5.5"/><circle cx="161" cy="74" r="5.5"/><circle cx="175" cy="74" r="5.5"/>
               <circle cx="168" cy="68" r="2.8" fill="#6e1d2f"/>
 
-              <!-- Top Center Crown Flower -->
               <circle cx="130" cy="36" r="8"/><circle cx="123" cy="31" r="5.2"/><circle cx="137" cy="31" r="5.2"/><circle cx="124" cy="42" r="5.2"/><circle cx="136" cy="42" r="5.2"/>
               <circle cx="130" cy="36" r="2.6" fill="#6e1d2f"/>
 
-              <!-- Botanical Gold Leaves -->
               <ellipse cx="70" cy="94" rx="7.5" ry="3.2" fill="#e5b84b" transform="rotate(32 70 94)"/>
               <ellipse cx="190" cy="94" rx="7.5" ry="3.2" fill="#e5b84b" transform="rotate(-32 190 94)"/>
               <ellipse cx="108" cy="36" rx="7" ry="3" fill="#e5b84b" transform="rotate(45 108 36)"/>
@@ -887,30 +1019,28 @@
           </svg>
         </div>
 
-        <!-- Ivory & Gold Wax Seal Stamped H & R -->
         <div class="wax-seal">
           <span class="wax-monogram">H &amp; R</span>
         </div>
       </div>
 
-      <!-- Calligraphy Caption Below Envelope -->
       <div class="cover-caption">
         <div class="youre-invited" id="coverTitle">You're Invited</div>
         <div class="tap-envelope-hint" id="coverHint">Tap the envelope to open your invitation</div>
       </div>
     </div>
 
-    <!-- ================= INNER 5-PAGE INTERACTIVE BOOKLET ================= -->
+    <!-- ================= INNER 6-PAGE INTERACTIVE BOOKLET ================= -->
     <div class="booklet" id="booklet">
-      <!-- Ornate Gold Corners -->
       <svg class="corner tl" viewBox="0 0 40 40"><path d="M2,38 L2,8 Q2,2 8,2 L38,2 M2,22 Q14,22 14,10 Q14,2 22,2" fill="none" stroke="#966819" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#6e1d2f"/></svg>
       <svg class="corner tr" viewBox="0 0 40 40"><path d="M2,38 L2,8 Q2,2 8,2 L38,2 M2,22 Q14,22 14,10 Q14,2 22,2" fill="none" stroke="#966819" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#6e1d2f"/></svg>
       <svg class="corner bl" viewBox="0 0 40 40"><path d="M2,38 L2,8 Q2,2 8,2 L38,2 M2,22 Q14,22 14,10 Q14,2 22,2" fill="none" stroke="#966819" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#6e1d2f"/></svg>
       <svg class="corner br" viewBox="0 0 40 40"><path d="M2,38 L2,8 Q2,2 8,2 L38,2 M2,22 Q14,22 14,10 Q14,2 22,2" fill="none" stroke="#966819" stroke-width="2"/><circle cx="9" cy="9" r="2.5" fill="#6e1d2f"/></svg>
 
-      <!-- Progress Dots -->
+      <!-- Progress Dots (6 Pages) -->
       <div class="page-dots" id="pageDots">
         <span class="dot active"></span>
+        <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
@@ -979,7 +1109,7 @@
           </p>
           <a
             class="map-pill-btn"
-            href="https://maps.app.goo.gl/Fs5ncAjq7haS59xa8"
+            href="https://maps.app.goo.gl/rHuFjMsizNhFmUbu8"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -1041,12 +1171,62 @@
 
         <div class="nav-row">
           <button type="button" class="nav-btn ghost" onclick="goToPage(2)">← Mehandi</button>
-          <button type="button" class="nav-btn" onclick="goToPage(4)">Contact &amp; RSVP →</button>
+          <button type="button" class="nav-btn" onclick="goToPage(4)">Venue &amp; Map →</button>
         </div>
       </section>
 
-      <!-- PAGE 5: BLESSINGS, CONTACT & CLOSE INVITATION -->
-      <section class="page" data-step="4">
+      <!-- PAGE 5: "WHERE WE CELEBRATE" EMBEDDED GOOGLE MAP (KUKATPALLY FIRST, MEHDI MANZIL SECOND) -->
+      <section class="page venue-page" data-step="4">
+        <div class="venue-header-block">
+          <div class="venue-kicker">Venue</div>
+          <h2 class="venue-script-title">Where We Celebrate</h2>
+
+          <!-- Toggle Between Kukatpally Residence (10 Dec) & Mehdi Manzil (11-12 Dec) -->
+          <div class="venue-tabs">
+            <button type="button" class="v-tab active" id="tabHaldi" onclick="switchVenue('haldi')">
+              Kukatpally (10 Dec)
+            </button>
+            <button type="button" class="v-tab" id="tabMehdi" onclick="switchVenue('mehdi')">
+              Mehdi Manzil (11–12 Dec)
+            </button>
+          </div>
+
+          <p class="venue-address-line" id="venueAddressText">
+            Our Residence: MIG 248, Balaji Nagar,<br/>
+            Kukatpally, Hyderabad – 500072
+          </p>
+        </div>
+
+        <!-- Live Embedded Interactive Google Map (Defaults to Kukatpally) -->
+        <div class="map-embed-card">
+          <iframe
+            id="venueMapIframe"
+            title="Wedding Venue Google Map"
+            src="https://maps.google.com/maps?q=MIG%20248%2C%20Balaji%20Nagar%2C%20Kukatpally%2C%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <!-- Gold GET DIRECTIONS Pill Button (Defaults to Kukatpally) -->
+        <a
+          class="get-directions-btn"
+          id="venueDirectionsLink"
+          href="https://maps.app.goo.gl/rHuFjMsizNhFmUbu8"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ▶ GET DIRECTIONS
+        </a>
+
+        <div class="nav-row">
+          <button type="button" class="nav-btn ghost" onclick="goToPage(3)">← Muhurtham</button>
+          <button type="button" class="nav-btn" onclick="goToPage(5)">Contact &amp; RSVP →</button>
+        </div>
+      </section>
+
+      <!-- PAGE 6: BLESSINGS, CONTACT & CLOSE INVITATION -->
+      <section class="page" data-step="5">
         <div class="p5-wrap">
           <div class="p5-title">We Await Your Blessings</div>
 
@@ -1089,7 +1269,7 @@
         </div>
 
         <div class="nav-row">
-          <button type="button" class="nav-btn ghost" onclick="goToPage(3)">← Back</button>
+          <button type="button" class="nav-btn ghost" onclick="goToPage(4)">← Venue Map</button>
           <button type="button" class="nav-btn" id="closeInviteBtn">Close Invitation ✦</button>
         </div>
       </section>
@@ -1107,6 +1287,81 @@
       var pages = document.querySelectorAll('.page');
       var dots = document.querySelectorAll('.dot');
       var currentPage = 0;
+
+      // Venue Map Switcher (Kukatpally Residence vs Mehdi Manzil)
+      var venueData = {
+        haldi: {
+          address: 'Our Residence: MIG 248, Balaji Nagar,<br/>Kukatpally, Hyderabad – 500072',
+          embed: 'https://maps.google.com/maps?q=MIG%20248%2C%20Balaji%20Nagar%2C%20Kukatpally%2C%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed',
+          link: 'https://maps.app.goo.gl/rHuFjMsizNhFmUbu8'
+        },
+        mehdi: {
+          address: 'Mehdi Manzil, Road No. 12, Income Tax Colony,<br/>Banjara Hills, Hyderabad – 500034',
+          embed: 'https://maps.google.com/maps?q=Mehdi%20Manzil%2C%20Road%20No%2012%2C%20Income%20Tax%20Colony%2C%20Banjara%20Hills%2C%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed',
+          link: 'https://maps.app.goo.gl/grWHUECqZRxVvGzd6'
+        }
+      };
+
+      window.switchVenue = function (key) {
+        var v = venueData[key];
+        if (!v) return;
+        document.getElementById('venueAddressText').innerHTML = v.address;
+        document.getElementById('venueMapIframe').src = v.embed;
+        document.getElementById('venueDirectionsLink').href = v.link;
+        document.getElementById('tabHaldi').classList.toggle('active', key === 'haldi');
+        document.getElementById('tabMehdi').classList.toggle('active', key === 'mehdi');
+      };
+
+      // Background Music Controls
+      var bgMusic = document.getElementById('bgMusic');
+      var musicToggle = document.getElementById('musicToggle');
+      var iconMuted = document.getElementById('iconMuted');
+      var iconPlaying = document.getElementById('iconPlaying');
+      var userMuted = false;
+
+      function syncMusicUI(isPlaying) {
+        if (isPlaying) {
+          musicToggle.classList.add('playing');
+          iconMuted.style.display = 'none';
+          iconPlaying.style.display = 'block';
+        } else {
+          musicToggle.classList.remove('playing');
+          iconMuted.style.display = 'block';
+          iconPlaying.style.display = 'none';
+        }
+      }
+
+      function playMusic() {
+        if (!bgMusic || userMuted) return;
+        bgMusic.volume = 0.75;
+        var promise = bgMusic.play();
+        if (promise !== undefined) {
+          promise.then(function () {
+            syncMusicUI(true);
+          }).catch(function () {
+            syncMusicUI(false);
+          });
+        }
+      }
+
+      function pauseMusic() {
+        if (!bgMusic) return;
+        bgMusic.pause();
+        syncMusicUI(false);
+      }
+
+      if (musicToggle) {
+        musicToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (bgMusic.paused) {
+            userMuted = false;
+            playMusic();
+          } else {
+            userMuted = true;
+            pauseMusic();
+          }
+        });
+      }
 
       window.goToPage = function (index) {
         if (index < 0 || index >= pages.length) return;
@@ -1128,10 +1383,12 @@
 
       function openEnvelope() {
         stage.classList.add('opened');
+        playMusic();
       }
 
       function closeEnvelope() {
         stage.classList.remove('opened');
+        pauseMusic();
         coverTitle.textContent = 'With Warm Regards';
         coverHint.textContent = 'Thank you • Tap the envelope to view again';
 
@@ -1150,6 +1407,12 @@
       if (closeInviteBtn) {
         closeInviteBtn.addEventListener('click', closeEnvelope);
       }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && bgMusic && !bgMusic.paused) {
+          pauseMusic();
+        }
+      });
 
       // Touch swipe support (left/right or up/down)
       var startX = 0;
